@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablero de Evaluación — Metrocali</title>
+<meta name="description" content="Portal institucional de tableros de indicadores de Metro Cali S.A. — Dirección de Operaciones, Oficina de Evaluación.">
+<title>Tablero Indicadores Gerencia — Metrocali</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230064B9'/%3E%3Cpath d='M16 46V18h7l9 13 9-13h7v28h-7V29l-9 12-9-12v17z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 @font-face{
   font-family:'Instrument Sans';
@@ -22,2157 +24,254 @@
 :root{
   --sans:'Instrument Sans','Aptos Display','Aptos','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,monospace;
-  --brand:#0064B9; --deep:#073B80; --navy:#163B65; --interactive:#477BB6;
-  --canvas:#0A1628; --surface:#111F34; --surface-2:#152842; --surface-hi:#172B46; --band:#0C1728;
+  --brand:#0064B9; --brand-bright:#5CB8E6; --deep:#073B80;
+  --canvas:#0A1628; --surface:#111F34; --surface-hi:#172B46; --surface-2:#152842; --band:#0C1728;
   --border:#304760; --border-strong:#4C8AC9; --border-hover:#466A90;
-  --ink:#F4F7FB; --heading:#FFFFFF; --secondary:#B8C6D8; --muted:#8D9EB1;
-  --gold:#FCD34D; --amber:#F59E0B; --success:#4DD4C5; --danger:#FF7A6B;
-  --link:#5CB8E6;
-  --chart-1:#5CB8E6; --chart-2:#F0A24B; --chart-3:#4DD4C5; --chart-4:#C4A0FF;
-  --meta-line:#FF7A6B; --grid:#1E3A55; --axis:#8D9EB1;
-  --fail-bg:#B91C1C; --curso-bg:#0F7B5F; --ok-bg:transparent;
-  --card-shadow:0 14px 34px rgba(0,0,0,.22);
-  --radius:10px; --radius-lg:14px; --pill:9999px;
+  --ink:#F4F7FB; --heading:#FFFFFF; --secondary:#B8C6D8; --muted:#9AACBF;
+  --success:#4DD4C5; --amber:#F5B94C; --danger:#FF7A6B;
+  --card-shadow:0 18px 44px rgba(0,0,0,.28);
   color-scheme:dark;
-}
-[data-theme="light"]{
-  --canvas:#F4F7FB; --surface:#FFFFFF; --surface-2:#EBF3FA; --surface-hi:#FFFFFF; --band:#E1ECF8;
-  --border:#D9E2EE; --border-strong:#9FB6CF; --border-hover:#7FA2C7;
-  --ink:#0A1628; --heading:#102C50; --secondary:#4B5B70; --muted:#5B6B80;
-  --gold:#B45309; --amber:#B45309; --success:#087653; --danger:#C0392B;
-  --link:#0064B9;
-  --chart-1:#0064B9; --chart-2:#BB4C00; --chart-3:#087653; --chart-4:#76229B;
-  --meta-line:#C0392B; --grid:#E4EBF3; --axis:#5B6B80;
-  --fail-bg:#B91C1C; --curso-bg:#15803D; --ok-bg:transparent;
-  --card-shadow:0 10px 26px rgba(15,23,42,.07);
-  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
+  min-height:100vh;
   background:
-    radial-gradient(1100px 480px at 12% -8%, rgba(0,100,185,.18), transparent 62%),
-    radial-gradient(900px 420px at 92% 4%, rgba(77,212,197,.07), transparent 58%),
+    radial-gradient(1150px 560px at 10% -8%, rgba(0,100,185,.28), transparent 62%),
+    radial-gradient(900px 500px at 94% 8%, rgba(77,212,197,.09), transparent 60%),
     var(--canvas);
-  color:var(--ink);
-  font-family:var(--sans); font-size:15px; line-height:1.5;
-  -webkit-font-smoothing:antialiased; caret-color:var(--interactive);
+  color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; caret-color:var(--brand-bright);
 }
-body::before{content:"";display:block;height:6px;background:var(--brand)}
-::selection{background:rgba(0,100,185,.35);color:var(--heading)}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 85% 58% at 50% 0%, #000 20%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 58% at 50% 0%, #000 20%, transparent 78%);
+}
+body::after{content:"";display:block;height:6px;background:var(--brand);position:relative;z-index:2}
+::selection{background:rgba(0,100,185,.4);color:var(--heading)}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--canvas)}
 ::-webkit-scrollbar-thumb{background:var(--border);border:2px solid var(--canvas);border-radius:999px}
-.tnum,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.topbar{
-  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:14px;
-  align-items:center;justify-content:space-between;
-  padding:12px 24px;background:var(--surface);border-bottom:1px solid var(--border);
-  box-shadow:0 8px 24px rgba(0,0,0,.16);
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit}
+.page{
+  position:relative; z-index:1; width:min(1180px,100%); margin:0 auto;
+  padding:34px 28px 44px; min-height:calc(100vh - 6px); display:flex; flex-direction:column;
 }
-.brand{display:flex;align-items:center;gap:12px;min-width:230px}
-.logo{
-  display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;border-radius:10px;
-  background:linear-gradient(135deg,#004C93,#0064B9);color:#fff;font-weight:700;font-size:18px;
-  letter-spacing:.02em;box-shadow:0 6px 16px rgba(0,0,0,.28);
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:15px;min-width:0}
+.logo-tile{
+  display:grid;place-items:center;flex:0 0 auto;width:112px;height:60px;
+  background:#fff;border-radius:12px;padding:9px 13px;
+  box-shadow:0 10px 26px rgba(0,0,0,.24);
 }
-.brand h1{margin:0;font-size:16px;font-weight:700;color:var(--heading);letter-spacing:-.015em}
-.brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 auto}
-.tabs button{
-  border:1px solid transparent;background:transparent;color:var(--secondary);
-  padding:8px 12px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
-  transition:background .15s ease,color .15s ease,border-color .15s ease;
+.logo-tile img{display:block;width:100%;height:auto}
+.brand-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand-copy strong{color:var(--heading);font-size:15px;font-weight:700;letter-spacing:-.01em}
+.brand-copy span{color:var(--secondary);font-size:12px;line-height:1.35}
+.brand-copy span:last-child{color:var(--muted)}
+.update{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 13px;border:1px solid var(--border);border-radius:999px;
+  background:rgba(17,31,52,.82);box-shadow:0 8px 20px rgba(0,0,0,.14);
 }
-.tabs button:hover{background:var(--band);color:var(--heading)}
-.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.tabs button:focus-visible,.btn:focus-visible,select:focus-visible{outline:2px solid var(--interactive);outline-offset:2px}
-.acciones{display:flex;gap:8px;align-items:center}
-.btn{
-  border:1px solid var(--border);background:var(--surface);color:var(--secondary);
-  padding:7px 12px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
-  transition:background .15s ease,color .15s ease,border-color .15s ease;
+.update-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.update-value{font-size:11.5px;color:var(--secondary);font-weight:600}
+.hero{padding:18px 0 42px;max-width:920px}
+.hero h1{
+  margin:0; color:var(--heading); font-weight:700;
+  font-size:clamp(2.55rem,6vw,4.45rem); line-height:1.02; letter-spacing:-.04em;
+  text-wrap:balance;
 }
-.btn:hover{color:var(--heading);background:var(--band);border-color:var(--border-strong)}
-.campo{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.campo select{
-  background:var(--surface);border:1px solid var(--border);color:var(--ink);
-  border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;
+.hero h1 span{color:var(--brand-bright)}
+.lead{
+  margin:20px 0 0; max-width:68ch; color:var(--secondary);
+  font-size:clamp(1rem,1.4vw,1.15rem); line-height:1.6;
 }
-main{padding:22px 24px 34px;max-width:1440px;margin:0 auto}
-.panel[hidden]{display:none}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
-.head h1,.head h2{margin:2px 0 0;color:var(--heading);font-weight:700;letter-spacing:-.02em}
-.head h1{font-size:1.7rem;line-height:1.2}
-.head h2{font-size:1.45rem;line-height:1.2}
-.dek{margin:4px 0 0;color:var(--secondary);font-size:13px;line-height:1.5;max-width:75ch}
-.head-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chip-anio{
-  display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--pill);
-  background:var(--surface);color:var(--secondary);padding:4px 10px;font-size:11.5px;font-weight:600;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{
+  position:relative; display:flex; flex-direction:column; min-height:236px;
+  padding:22px 24px 20px; border:1px solid var(--border); border-radius:18px;
   background:linear-gradient(180deg,var(--surface-hi),var(--surface));
-  border:1px solid var(--border);border-radius:var(--radius-lg);
-  padding:16px 18px;margin-bottom:16px;box-shadow:var(--card-shadow);
-  transition:border-color .2s ease,box-shadow .2s ease;
+  box-shadow:var(--card-shadow); overflow:hidden; text-decoration:none;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
-.card:hover{border-color:var(--border-hover)}
-.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
-.card h2,.card h3{margin:0;color:var(--heading);font-weight:700;letter-spacing:-.01em}
-.card h2{font-size:1.08rem}
-.card h3{font-size:.98rem}
-.card .sub{margin:2px 0 10px;color:var(--secondary);font-size:12.5px;line-height:1.45}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid-2 .card{margin-bottom:0}
-.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.mini-card{
-  position:relative;overflow:hidden;padding:16px 18px 17px;
-  background:linear-gradient(180deg,var(--surface-hi),var(--surface));
-  border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);
+.card::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(360px 180px at 100% 0%, rgba(0,100,185,.23), transparent 72%);
 }
-.mini-card::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(430px 170px at 100% 0%, rgba(0,100,185,.20), transparent 72%);
-  opacity:.9;
+.card>*{position:relative;z-index:1}
+a.card:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:0 22px 52px rgba(0,0,0,.34)}
+a.card:focus-visible{outline:2px solid var(--brand-bright);outline-offset:3px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.icon{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(21,40,66,.9);color:var(--brand-bright);
 }
-[data-theme="light"] .mini-card::before{background:radial-gradient(430px 170px at 100% 0%, rgba(0,100,185,.07), transparent 72%)}
-.mini-card>*{position:relative;z-index:1}
-.mini-card h3{font-size:14px;font-weight:700;color:var(--heading);margin:0;letter-spacing:-.015em}
-.mini-card .sub{margin:3px 0 8px;font-size:11.5px;color:var(--secondary);line-height:1.4}
-.generales-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.generales-grid .card{margin-bottom:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
-.kpis-usos{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
-.kpi{
-  background:linear-gradient(180deg,var(--surface-hi),var(--surface));
-  border:1px solid var(--border);border-radius:var(--radius);
-  padding:13px 15px;display:flex;flex-direction:column;gap:2px;
-  box-shadow:0 6px 16px rgba(0,0,0,.10);transition:border-color .2s ease;
+.icon svg{width:21px;height:21px;display:block}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
 }
-.kpi:hover{border-color:var(--border-hover)}
-.kpi .lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.kpi .val{font-family:var(--mono);font-size:23px;font-weight:600;color:var(--heading);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpi .sub{font-size:11.5px;color:var(--secondary);line-height:1.35}
-.kpi.ok{border-color:var(--border)}
-.kpi.warn{border-color:var(--amber)}
-.kpi.bad{border-color:var(--danger)}
-.fichas-panel{margin-bottom:14px}
-.fichas-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.fichas-table th,.fichas-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-.fichas-table th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2)}
-.fichas-table tr:last-child td{border-bottom:0}
-.fichas-table td:first-child{font-weight:700;color:var(--heading);white-space:nowrap}
-.fichas-table td code{font-family:var(--mono);font-size:11.5px;color:var(--secondary)}
-.legend{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 9px;font-size:11px;color:var(--secondary)}
-.legend span{
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  padding:2px 8px;border:1px solid var(--border);border-radius:var(--pill);
-  background:var(--surface-2);
+.badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.ok{color:#70E5D8;border:1px solid rgba(77,212,197,.35);background:rgba(77,212,197,.10)}
+.badge.wip{color:#FFD082;border:1px solid rgba(245,185,76,.38);background:rgba(245,185,76,.10)}
+.card h2{margin:0;color:var(--heading);font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.card p{margin:8px 0 0;color:var(--secondary);font-size:13.5px;line-height:1.55;max-width:54ch}
+.card-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.area{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.cta{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--brand-bright)}
+.cta svg{width:15px;height:15px;display:block;transition:transform .2s ease}
+a.card:hover .cta svg{transform:translate(2px,-2px)}
+a.card:hover .cta.same svg{transform:translateX(3px)}
+.card.card-wip{
+  border-style:dashed;border-color:#3B4B61;box-shadow:none;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg,var(--surface),#0E1A2C);
 }
-.legend i{display:inline-block;width:12px;height:0;border-top:2px solid currentColor}
-.legend i.solid{height:8px;width:8px;border:0;border-radius:2px}
-.legend i.dash{border-top:2px dashed currentColor}
-.chart{position:relative;width:100%;margin-top:2px}
-.chart svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
-.chart svg text{font-family:var(--sans)}
-.chart svg circle:focus-visible,.chart svg path:focus-visible,.chart svg rect:focus-visible{outline:2px solid var(--interactive);outline-offset:2px}
-.chart svg [tabindex="0"]{transition:opacity .15s ease}
-.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px}
-.chart-head>div:first-child{min-width:0}
-.chart-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;flex:0 0 auto;max-width:60%}
-.chart-action{
-  border:1px solid var(--border);background:transparent;color:var(--muted);
-  padding:4px 8px;border-radius:var(--pill);font:inherit;font-size:10.5px;font-weight:600;
-  line-height:1.25;cursor:pointer;white-space:nowrap;
-  transition:background .15s ease,color .15s ease,border-color .15s ease;
+.card.card-wip::before{opacity:.45}
+.card.card-wip .icon{color:var(--muted);border-color:#3B4B61;background:rgba(12,23,40,.7)}
+.card.card-wip h2{color:var(--secondary)}
+.card.card-wip p{color:var(--muted)}
+.cta.disabled{color:var(--muted);font-weight:600}
+.foot{
+  margin-top:auto;padding-top:38px;color:var(--muted);font-size:11.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.chart-action:hover{color:var(--heading);border-color:var(--border-strong);background:var(--surface-2)}
-.chart-action.activo{background:var(--brand);border-color:var(--brand);color:#fff}
-.chart-action:focus-visible,.modal-cerrar:focus-visible{outline:2px solid var(--interactive);outline-offset:2px}
-.modal[hidden]{display:none}
-.modal{
-  position:fixed;inset:0;z-index:70;background:rgba(3,10,20,.72);
-  display:flex;align-items:center;justify-content:center;padding:20px;
+.foot .sep{color:var(--border-strong);margin:0 7px}
+@media (max-width:820px){
+  .page{padding:24px 18px 34px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:10px 0 30px}
+  .card{min-height:220px}
+  .topbar{padding-bottom:20px}
 }
-.modal-panel{
-  width:min(1120px,96vw);max-height:92vh;overflow:auto;
-  background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);
-  padding:18px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45);
-}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
-.modal-head h3{margin:0;color:var(--heading);font-size:1.05rem;font-weight:700}
-.modal-head .sub{margin:2px 0 0;color:var(--secondary);font-size:12px}
-.modal-cerrar{
-  border:1px solid var(--border);background:var(--surface-2);color:var(--secondary);
-  padding:5px 10px;border-radius:8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
-}
-.modal-cerrar:hover{color:var(--heading);border-color:var(--border-strong)}
-.modal-body{min-height:120px}
-.tabla-modal{width:100%;border-collapse:collapse;font-size:12.5px}
-.tabla-modal th,.tabla-modal td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tabla-modal th:first-child,.tabla-modal td:first-child{text-align:left;white-space:normal}
-.tabla-modal thead th{position:sticky;top:0;background:var(--surface-2);color:var(--heading);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.bloque-titulo{margin:18px 0 10px;color:var(--heading);font-size:1rem;font-weight:700}
-.bloque-titulo .sub{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:400}
-.chart svg circle:focus-visible,.chart svg rect:focus-visible{outline:2px solid var(--interactive);outline-offset:2px}
-.vacio{padding:24px 16px;text-align:center;color:var(--secondary);font-size:12.5px;border:1px dashed var(--border);border-radius:10px;line-height:1.5}
-.tabla-datos{margin-top:8px;border-top:1px solid var(--border);padding-top:6px}
-.tabla-datos summary{cursor:pointer;font-size:11.5px;font-weight:600;color:var(--secondary);list-style-position:inside}
-.tabla-datos summary:hover{color:var(--heading)}
-.tabla-datos table{width:100%;border-collapse:collapse;margin-top:6px;font-size:11.5px}
-.tabla-datos th,.tabla-datos td{padding:5px 7px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
-.tabla-datos th:first-child,.tabla-datos td:first-child{text-align:left}
-.tabla-datos th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.matriz-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
-table.matriz{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
-table.matriz th,table.matriz td{padding:7px 8px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
-table.matriz th:last-child,table.matriz td:last-child{border-right:0}
-table.matriz tr:last-child td{border-bottom:0}
-table.matriz thead th{background:var(--surface-2);color:var(--heading);font-weight:700;text-align:center;font-size:11px;letter-spacing:.05em;text-transform:uppercase;position:sticky;top:0;z-index:3}
-table.matriz .sticky-1{position:sticky;left:0;min-width:148px;width:148px;max-width:148px;text-align:left;background:var(--surface);z-index:2;font-weight:600;color:var(--heading);white-space:normal}
-table.matriz .sticky-2{position:sticky;left:148px;min-width:92px;width:92px;max-width:92px;text-align:right;background:var(--surface);z-index:2;box-shadow:2px 0 0 var(--border);font-family:var(--mono);font-size:11.5px;color:var(--secondary)}
-table.matriz thead .sticky-1,table.matriz thead .sticky-2{background:var(--surface-2);z-index:4}
-table.matriz-anual{table-layout:fixed;width:100%;min-width:1080px}
-table.matriz-anual .col-indicador{width:28%}
-table.matriz-anual .sticky-1{min-width:0;width:auto;max-width:none;left:0;line-height:1.3}
-table.matriz-anual th:not(.sticky-1),table.matriz-anual td.num{text-align:center}
-table.matriz-anual td.num,table.matriz-anual th{font-size:11.5px}
-table.matriz-anual td.num,table.matriz-anual th:not(.sticky-1){padding:7px 5px}
-table.matriz td.num{font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums}
-table.matriz td.est-fail{background:var(--fail-bg);color:#fff;font-weight:700}
-table.matriz td.est-curso{background:var(--curso-bg);color:#fff;font-weight:700}
-table.matriz td.est-ok{color:var(--ink)}
-table.matriz td.est-nodata{color:var(--muted)}
-table.matriz tbody tr:hover td:not(.est-fail):not(.est-curso),table.matriz tbody tr:hover td.sticky-1{background:var(--band)}
-.leyenda-semaforo{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--secondary);align-items:center}
-.leyenda-semaforo span{display:inline-flex;align-items:center;gap:5px}
-.leyenda-semaforo i{display:inline-block;width:11px;height:11px;border-radius:3px}
-.sf-fail{background:var(--fail-bg)} .sf-curso{background:var(--curso-bg)} .sf-ok{border:1px solid var(--border-strong);background:var(--surface-2)}
-.sf-nodata{background:var(--surface-2)}
-.matriz-nota{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
-.scroll-hint{display:none;margin:0 0 6px;font-size:11.5px;color:var(--muted)}
-.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rank li{display:grid;grid-template-columns:20px minmax(120px,1.2fr) 1.8fr minmax(72px,auto);gap:8px;align-items:center;font-size:12px}
-.rank-pos{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
-.rank-name{display:flex;flex-direction:column;min-width:0;color:var(--ink);font-weight:600;line-height:1.25}
-.rank-name em{font-style:normal;font-weight:400;font-size:11px;color:var(--muted)}
-.rank-bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
-.rank-bar i{display:block;height:100%;border-radius:999px;background:var(--chart-1)}
-.rank-val{font-family:var(--mono);font-size:11.5px;color:var(--heading);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.resumen-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
-table.resumen{width:100%;min-width:720px;border-collapse:collapse;font-size:12.5px}
-table.resumen th,table.resumen td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-table.resumen th:first-child,table.resumen td:first-child{text-align:left;white-space:normal}
-table.resumen thead th{background:var(--surface-2);color:var(--heading);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-table.resumen tbody tr:hover{background:var(--band)}
-table.resumen tr:last-child td{border-bottom:0}
-table.resumen td.val{font-family:var(--mono);color:var(--ink)}
-table.resumen td.variacion{font-family:var(--mono);font-weight:600}
-.var-pos{color:var(--success)} .var-neg{color:var(--danger)} .var-neutro{color:var(--muted)}
-.matriz-ic{width:100%;border-collapse:collapse;font-size:12px}
-.matriz-ic th,.matriz-ic td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.matriz-ic th:first-child,.matriz-ic td:first-child{text-align:left;white-space:normal}
-.matriz-ic thead th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2)}
-.matriz-ic tfoot td{font-weight:700;border-top:1px solid var(--border-strong);border-bottom:0;color:var(--heading)}
-.matriz-ic td.num{font-family:var(--mono)}
-.ic-ok{color:var(--success)}
-.ic-fail{color:var(--danger)}
-.ic-nodata{color:var(--muted)}
-.traza{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);color:var(--muted);font-size:11.5px;line-height:1.55}
-.traza b{color:var(--secondary);font-weight:600}
-.traza .sep{margin:0 6px;color:var(--border-strong)}
-.pie{margin:26px 0 4px;padding-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
-.pie strong{color:var(--secondary);font-weight:600}
-#tip{
-  position:fixed;z-index:80;pointer-events:none;opacity:0;transition:opacity .12s;
-  background:var(--surface-2);color:var(--ink);border:1px solid var(--border-strong);
-  border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.5;max-width:290px;
-  font-variant-numeric:tabular-nums;
-  box-shadow:0 14px 34px rgba(0,0,0,.32);
-}
-#tip b{color:var(--heading);font-weight:700;letter-spacing:-.01em}
-.vacio-cell{padding:18px;text-align:center;color:var(--secondary)}
-@media (max-width:1100px){
-  .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:860px){
-  .grid-2,.generales-grid,.mini-grid{grid-template-columns:1fr}
-  .topbar{padding:10px 14px;gap:10px}
-  .brand{min-width:0}
-  .brand h1{font-size:15px}
-  .chart-head{flex-wrap:wrap}
-  .chart-actions{max-width:100%;justify-content:flex-start}
-  .modal{padding:10px}
-  .modal-panel{padding:14px 13px}
-  .acciones{margin-left:auto}
-  main{padding:16px 14px 26px}
-  .head h1{font-size:1.4rem}
-  .head h2{font-size:1.25rem}
-  .card{padding:14px 13px}
-  .kpis,.kpis-usos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .kpi .val{font-size:20px}
-  .scroll-hint{display:block}
-  .fichas-table{font-size:11.5px}
-  .fichas-table th,.fichas-table td{padding:6px 7px}
-  .rank li{grid-template-columns:18px minmax(95px,1.2fr) 1.2fr minmax(62px,auto);gap:6px;font-size:11.5px}
-  .matriz-ic{font-size:11.5px}
-  .matriz-ic th,.matriz-ic td{padding:6px 5px}
-  .pie{flex-direction:column}
-}
-@media print{
-  @page{size:letter landscape;margin:10mm}
-  :root,[data-theme="light"],[data-theme="dark"]{
-    --canvas:#ffffff; --surface:#ffffff; --surface-2:#f8fafc; --band:#f1f5f9;
-    --border:#cbd5e1; --border-strong:#94a3b8; --ink:#0f172a; --heading:#0e2a47;
-    --secondary:#334155; --muted:#64748b; --link:#0064b9;
-    --chart-1:#0064b9; --chart-2:#bb4c00; --chart-3:#087653; --chart-4:#76229b;
-    --meta-line:#b91c1c; --grid:#e2e8f0; --axis:#475569;
-    background:#fff !important;color:#0f172a !important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
-  .topbar,.no-print,.tabs,.acciones,#tip,.head-tools,.fichas-panel,.modal,.chart-actions{display:none !important}
-  .panel{display:none !important}
-  .panel.activa{display:block !important}
-  body::before{display:none}
-  main{max-width:100%;padding:0}
-  .card,.mini-card,.kpi,.matriz-wrap{break-inside:avoid;box-shadow:none}
+@media (max-width:480px){
+  .logo-tile{width:96px;height:52px;padding:8px 11px}
+  .brand-copy strong{font-size:14px}
+  .update{padding:7px 11px}
+  .card{padding:19px 18px 18px}
+  .card h2{font-size:19px}
+  .card-foot{align-items:flex-end}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important}
 }
+@media print{
+  body{background:#fff;color:#0f172a}
+  body::before,body::after{display:none}
+  .card{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <span class="logo" aria-hidden="true">M</span>
-    <div>
-      <h1>Tablero de Evaluación — Metrocali</h1>
-      <p>Oficina de Evaluación · generado 2026-12-17 22:18 UTC</p>
-    </div>
-  </div>
-  <div class="acciones">
-    <button id="btn-tema" class="btn" type="button" title="Cambiar tema claro/oscuro" aria-pressed="false">Tema</button>
-  </div>
-</header>
-
-<main>
-  <section class="panel activa" id="panel-bateria" aria-label="Batería y Metas">
-    <div class="head">
-      <div class="head-tools no-print">
-        <button id="btn-fichas" class="btn" type="button" aria-expanded="false" aria-controls="fichas-panel">Ver fichas / fórmulas ▾</button>
-        <button id="btn-imprimir" class="btn" type="button" title="Imprimir soporte">Imprimir soporte</button>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-tile"><img src="data:image/png;base64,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" alt="MIO — Metro Cali"></div>
+      <div class="brand-copy">
+        <strong>Metro Cali S.A.</strong>
+        <span>Dirección de Operaciones</span>
+        <span>Oficina de Evaluación</span>
       </div>
     </div>
-
-    <div id="fichas-panel" class="card fichas-panel" hidden>
-      <div class="card-head"><h2>Fichas y fórmulas de los 10 indicadores generales</h2></div>
-      <table class="fichas-table">
-        <thead><tr><th scope="col">Indicador</th><th scope="col">Fórmula base</th><th scope="col">Periodicidad</th><th scope="col">Fuente</th></tr></thead>
-        <tbody id="fichas-body"></tbody>
-      </table>
+    <div class="update" aria-label="Última actualización">
+      <span class="update-label">Última actualización</span>
+      <time class="update-value mono">17 dic 2026 · 22:24 UTC</time>
     </div>
+  </header>
 
-    <section class="card" id="card-matriz-anual">
-      <div class="card-head">
-        <div>
-          <h2>Cumplimiento anual vs. meta</h2>
-        </div>
-        <div class="leyenda-semaforo" aria-label="Leyenda del semáforo">
-          <span><i class="sf-fail"></i>Incumple meta</span>
-          <span><i class="sf-ok"></i>Cumple / sin meta</span>
-          <span><i class="sf-nodata"></i>Sin dato</span>
-        </div>
-      </div>
-      <p class="scroll-hint">Desliza horizontalmente para ver todo el periodo →</p>
-      <div class="matriz-wrap"><table class="matriz matriz-anual" id="tabla-matriz-anual" aria-label="Matriz anual de indicadores versus meta"><colgroup id="matriz-anual-cols"></colgroup><thead id="matriz-anual-head"></thead><tbody id="matriz-anual-body"></tbody></table></div>
-    </section>
-
-    <section class="generales" aria-label="Gráficos de indicadores generales">
-      <div class="generales-grid" id="generales-grid"></div>
-    </section>
+  <section class="hero" aria-labelledby="titulo-portada">
+    <h1 id="titulo-portada">Tablero Indicadores Gerencia<br><span>— Metrocali</span></h1>
+    <p class="lead">Portal institucional con los tableros de evaluación de la operación y la gestión. Selecciona un tablero para abrir su análisis completo.</p>
   </section>
 
-  <section class="panel" id="panel-usos" aria-label="Demanda y usos" hidden>
-    <div class="head">
-      <div>
-        <div class="kicker">Profundización · Demanda y usos</div>
-        <h2>Demanda y usos: financiero, recaudo y operación</h2>
-        <p class="dek">Demanda reportada financiera y operativa, recaudo real y proyectado, y comportamiento operativo de las validaciones en estaciones del sistema.</p>
+  <section class="grid" aria-label="Tableros institucionales">
+    <a class="card" href="tablero-gerencia.html">
+      <div class="card-top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5v14"/><path d="M4 19h16"/><path d="M7 15l4-4 3 2 5-6"/><circle cx="19" cy="7" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="badge ok"><i></i>Disponible</span>
       </div>
-      <div class="head-tools no-print">
-        <span class="chip-anio" id="anio-usos">Año —</span>
-        <button class="btn volver-btn" type="button" data-volver>← Volver a Batería y Metas</button>
+      <h2>Tablero Indicadores Gerencia — Metrocali</h2>
+      <p>Batería de metas 2019–2026, demanda y usos, ingresos, kilómetros e IC, puntualidad e IP y satisfacción de usuarios.</p>
+      <div class="card-foot">
+        <span class="area">Oficina de Evaluación</span>
+        <span class="cta same">Abrir tablero
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </span>
       </div>
-    </div>
-    <div class="kpis kpis-usos" id="kpis-usos" aria-label="Indicadores resumen de demanda y usos"></div>
-    <h3 class="bloque-titulo">Demanda financiera y recaudo <span class="sub">Comparativo histórico de demanda reportada, operaciones, meta y recaudo.</span></h3>
-    <div class="grid-2" id="graficas-usos-financiero"></div>
-    <h3 class="bloque-titulo">Operación de usos <span class="sub">Validaciones en estaciones: pago, integración, día tipo, hora y top de estaciones.</span></h3>
-    <div class="grid-2">
-      <section class="card"><div class="card-head"><div><h3>Pago vs. integración por mes</h3><p class="sub">Barras apiladas de usos pagos e integrados.</p></div></div><div class="chart" id="chart-usos-mensual"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Comportamiento por día tipo</h3><p class="sub">Promedio diario de usos en HAB, SAB y FES.</p></div></div><div class="chart" id="chart-usos-dia"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Perfil horario (0–23)</h3><p class="sub">Total de usos por hora del día.</p></div></div><div class="chart" id="chart-usos-hora"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Top estaciones</h3><p class="sub">Diez estaciones con más usos totales.</p></div></div><div id="rank-usos-estaciones"></div></section>
-    </div>
+    </a>
+
+    <a class="card" href="https://miguelortizr.github.io/observatorio-mio/propuesta2.html" target="_blank" rel="noopener noreferrer">
+      <div class="card-top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2.4-6 4.2 12 2.4-6H21"/>
+          </svg>
+        </span>
+        <span class="badge ok"><i></i>Disponible</span>
+      </div>
+      <h2>Tablero General Metro Cali</h2>
+      <p>El Pulso de la Ciudad: usos, kilómetros, puntualidad y flota del sistema MIO, con lectura general de la operación.</p>
+      <div class="card-foot">
+        <span class="area">Metro Cali S.A.</span>
+        <span class="cta">Abrir tablero
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card" href="https://miguelortizr.github.io/salidas-operacion-sitm-mio/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="13" rx="3"/><path d="M7 17v2M17 17v2M4 11h16"/><circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="badge ok"><i></i>Disponible</span>
+      </div>
+      <h2>Tablero de Operaciones</h2>
+      <p>Salidas de operación del sistema: resumen general de la prestación del servicio y seguimiento operativo.</p>
+      <div class="card-foot">
+        <span class="area">Dirección de Operaciones</span>
+        <span class="cta">Abrir tablero
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <article class="card card-wip" aria-disabled="true">
+      <div class="card-top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19v-8M12 19V5M19 19v-5"/><path d="M3 19h18"/>
+          </svg>
+        </span>
+        <span class="badge wip"><i></i>En construcción</span>
+      </div>
+      <h2>Tablero de demanda</h2>
+      <p>Seguimiento de la demanda y proyecciones del sistema. Este tablero se encuentra en desarrollo.</p>
+      <div class="card-foot">
+        <span class="area">Oficina de Evaluación</span>
+        <span class="cta disabled">Próximamente</span>
+      </div>
+    </article>
   </section>
 
-  <section class="panel" id="panel-km" aria-label="Kilómetros e IC" hidden>
-    <div class="head">
-      <div>
-        <div class="kicker">Profundización · Kilómetros e IC</div>
-        <h2>Kilómetros e IC: programado, ejecutado y tipología</h2>
-        <p class="dek">Cumplimiento de kilómetros del sistema por mes, concesionario, tipología y hora operativa.</p>
-      </div>
-      <div class="head-tools no-print">
-        <span class="chip-anio" id="anio-km">Año —</span>
-        <button class="btn volver-btn" type="button" data-volver>← Volver a Batería y Metas</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis-km" aria-label="Indicadores resumen de kilómetros"></div>
-    <div class="grid-2">
-      <section class="card"><div class="card-head"><div><h3>Programado vs. ejecutado por mes</h3><p class="sub">A_CUMPLIR frente a EJECUTADO_REAL.</p></div></div><div class="chart" id="chart-km-mensual"></div></section>
-      <section class="card"><div class="card-head"><div><h3>IC por concesionario y tipología</h3><p class="sub">Ejecutado / programado por celda; rojo por debajo de 100 %.</p></div></div><div id="tabla-km-concesionario"></div></section>
-      <section class="card" style="grid-column:1/-1"><div class="card-head"><div><h3>Curva horaria (0–30)</h3><p class="sub">Kilómetros programados y ejecutados por hora operativa.</p></div></div><div class="chart" id="chart-km-hora"></div></section>
-    </div>
-  </section>
-
-  <section class="panel" id="panel-puntualidad" aria-label="Puntualidad e IP" hidden>
-    <div class="head">
-      <div>
-        <div class="kicker">Profundización · Puntualidad e IP</div>
-        <h2>Puntualidad e IP: contratistas, vehículos y rutas</h2>
-        <p class="dek">IP real = viajes Puntual sobre viajes evaluados (Puntual + No Puntual); No Evaluado se excluye.</p>
-      </div>
-      <div class="head-tools no-print">
-        <span class="chip-anio" id="anio-puntualidad">Año —</span>
-        <button class="btn volver-btn" type="button" data-volver>← Volver a Batería y Metas</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis-puntualidad" aria-label="Indicadores resumen de puntualidad"></div>
-    <div class="grid-2">
-      <section class="card"><div class="card-head"><div><h3>IP real mensual</h3><p class="sub">Puntual / evaluados por mes frente a la referencia anual.</p></div></div><div class="chart" id="chart-ip-mensual"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Comparativo por contratista</h3><p class="sub">IP y viajes evaluados por contratista.</p></div></div><div id="rank-ip-contratistas"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Tipo de vehículo</h3><p class="sub">IP y viajes evaluados por tipo de vehículo.</p></div></div><div id="rank-ip-vehiculos"></div></section>
-      <section class="card"><div class="card-head"><div><h3>Ranking de rutas</h3><p class="sub" id="sub-ip-rutas">Rutas con más viajes evaluados y mayor IP.</p></div></div><div id="rank-ip-rutas"></div></section>
-    </div>
-  </section>
-
-  <section class="panel" id="panel-nsu" aria-label="Satisfacción de usuarios y NSU" hidden>
-    <div class="head">
-      <div>
-        <div class="kicker">Profundización · Satisfacción de usuarios</div>
-        <h2>NSU y satisfacción: MIO, Metrocable y metas</h2>
-        <p class="dek">Satisfacción histórica del usuario MIO y Metrocable, nivel de NSU frente a la meta y comparativo por periodo.</p>
-      </div>
-      <div class="head-tools no-print">
-        <button class="btn volver-btn" type="button" data-volver>← Volver a Batería y Metas</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis-nsu" aria-label="Indicadores resumen de satisfacción y NSU"></div>
-    <div class="grid-2" id="graficas-nsu"></div>
-  </section>
-
-  <section class="panel" id="panel-ingresos" aria-label="Ingresos e ICLD" hidden>
-    <div class="head">
-      <div>
-        <div class="kicker">Profundización · Ingresos e ICLD</div>
-        <h2>Ingresos e ICLD: distribución, participación y total</h2>
-        <p class="dek">Distribución del ICLD por componente, participación porcentual y evolución del total anual.</p>
-      </div>
-      <div class="head-tools no-print">
-        <button class="btn volver-btn" type="button" data-volver>← Volver a Batería y Metas</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis-ingresos" aria-label="Indicadores resumen de ingresos e ICLD"></div>
-    <div class="grid-2" id="graficas-ingresos"></div>
-  </section>
-
-  <footer class="pie"><span>Tablero estático autocontenido · Oficina de Evaluación · Metrocali</span></footer>
+  <footer class="foot">
+    <span>Dirección de Operaciones<span class="sep">·</span>Oficina de Evaluación</span>
+    <span>Metro Cali S.A. · Uso institucional</span>
+  </footer>
 </main>
-
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
-  <div class="modal-panel">
-    <div class="modal-head">
-      <div><h3 id="modal-titulo"></h3><p class="sub" id="modal-sub"></p></div>
-      <button id="modal-cerrar" class="modal-cerrar" type="button">Cerrar</button>
-    </div>
-    <div id="modal-body" class="modal-body"></div>
-  </div>
-</div>
-
-<div id="tip" role="status" aria-live="polite"></div>
-
-<script>
-const DATOS = {"generado": "2026-12-17 22:18 UTC", "anios_disponibles": ["2026"], "anio_defecto": "2026", "fichas": [{"indicador": "1. Demanda reportada financiero", "formula": "Demanda financiera anual vs. Meta demanda.", "periodicidad": "Anual", "fuente": "fact_metas (Demanda)"}, {"indicador": "2. Satisfacción de usuarios (%)", "formula": "Promedio de usuarios satisfechos MIO (semestral/anual).", "periodicidad": "Semestral / Anual", "fuente": "fact_metas (Nsu · Satisfacción MIO)"}, {"indicador": "3. Distribución de ingresos", "formula": "Tarifa usuario + Reducción CAPEX + Fuente FESDE + Libre Destinación.", "periodicidad": "Anual", "fuente": "fact_metas (Icld)"}, {"indicador": "4. Hectáreas de espacio público", "formula": "Σ hectáreas entregadas por cuatrienio + meta del periodo.", "periodicidad": "Cuatrienal", "fuente": "fact_metas (Infraestructura)"}, {"indicador": "5. % TTU", "formula": "Participación de la tarifa al usuario en el ICLD (% TU).", "periodicidad": "Anual", "fuente": "fact_metas (Icld · % TU)"}, {"indicador": "6. % ICLD", "formula": "Participación del ICLD en el total.", "periodicidad": "Anual", "fuente": "fact_metas (Icld · % ICLD)"}, {"indicador": "7. % Fuente FESDE", "formula": "Participación de la Fuente FESDE (% FFESDE).", "periodicidad": "Anual", "fuente": "fact_metas (Icld · % FFESDE)"}, {"indicador": "8. Tasa de hurtos por millón", "formula": "Hurtos por cada millón de usuarios.", "periodicidad": "Anual", "fuente": "fact_metas (Ic-Ip)"}, {"indicador": "9. % IC (histórico + 2026)", "formula": "Ejecutado / A_CUMPLIR (hechos) y relleno con fact_metas Ic-Ip.", "periodicidad": "Anual", "fuente": "fact_km_ejecutados · fact_metas"}, {"indicador": "10. % IP (histórico + 2026)", "formula": "Puntual / evaluados (hechos) y relleno con fact_metas Ic-Ip.", "periodicidad": "Anual", "fuente": "fact_puntualidad · fact_metas"}], "usos": {"2026": {"disponible": true, "mensual": [{"mes": 1, "pago": 6194079.0, "integracion": 481799.0, "total": 6675878.0, "dias": 31, "parcial": false}, {"mes": 2, "pago": 7046388.0, "integracion": 498476.0, "total": 7544864.0, "dias": 28, "parcial": false}, {"mes": 3, "pago": 7394905.0, "integracion": 530935.0, "total": 7925840.0, "dias": 31, "parcial": false}, {"mes": 4, "pago": 6872503.0, "integracion": 501048.0, "total": 7373551.0, "dias": 30, "parcial": false}, {"mes": 5, "pago": 6941299.0, "integracion": 645238.0, "total": 7586537.0, "dias": 31, "parcial": false}, {"mes": 6, "pago": 6356534.0, "integracion": 478694.0, "total": 6835228.0, "dias": 30, "parcial": false}, {"mes": 7, "pago": 6642292.0, "integracion": 507290.0, "total": 7149582.0, "dias": 31, "parcial": false}, {"mes": 8, "pago": 5179262.0, "integracion": 362932.0, "total": 5542194.0, "dias": 31, "parcial": false}, {"mes": 9, "pago": 6447726.0, "integracion": 472594.0, "total": 6920320.0, "dias": 30, "parcial": false}, {"mes": 10, "pago": 6823714.0, "integracion": 499094.0, "total": 7322808.0, "dias": 31, "parcial": false}, {"mes": 11, "pago": 6314087.0, "integracion": 453875.0, "total": 6767962.0, "dias": 30, "parcial": false}, {"mes": 12, "pago": 1640483.0, "integracion": 114075.0, "total": 1754558.0, "dias": 7, "parcial": true}], "dia_tipo": [{"tipo": "Hab", "total": 63781335.0, "dias": 226, "promedio": 282218.296460177}, {"tipo": "Sab", "total": 9603602.0, "dias": 49, "promedio": 195991.8775510204}, {"tipo": "Fes", "total": 6014385.0, "dias": 66, "promedio": 91127.04545454546}], "horas": [{"hora": 0, "pago": 359.0, "integracion": 3.0, "total": 362.0}, {"hora": 1, "pago": 2322.0, "integracion": 0.0, "total": 2322.0}, {"hora": 2, "pago": 297.0, "integracion": 0.0, "total": 297.0}, {"hora": 3, "pago": 67.0, "integracion": 3.0, "total": 70.0}, {"hora": 4, "pago": 436845.0, "integracion": 24806.0, "total": 461651.0}, {"hora": 5, "pago": 3044713.0, "integracion": 231027.0, "total": 3275740.0}, {"hora": 6, "pago": 6544125.0, "integracion": 552075.0, "total": 7096200.0}, {"hora": 7, "pago": 6242611.0, "integracion": 595854.0, "total": 6838465.0}, {"hora": 8, "pago": 4718357.0, "integracion": 373515.0, "total": 5091872.0}, {"hora": 9, "pago": 4123413.0, "integracion": 252291.0, "total": 4375704.0}, {"hora": 10, "pago": 3790598.0, "integracion": 210937.0, "total": 4001535.0}, {"hora": 11, "pago": 3770258.0, "integracion": 202389.0, "total": 3972647.0}, {"hora": 12, "pago": 4359631.0, "integracion": 232974.0, "total": 4592605.0}, {"hora": 13, "pago": 4163573.0, "integracion": 255270.0, "total": 4418843.0}, {"hora": 14, "pago": 4140668.0, "integracion": 260998.0, "total": 4401666.0}, {"hora": 15, "pago": 4471373.0, "integracion": 317769.0, "total": 4789142.0}, {"hora": 16, "pago": 6089993.0, "integracion": 448559.0, "total": 6538552.0}, {"hora": 17, "pago": 6947768.0, "integracion": 551551.0, "total": 7499319.0}, {"hora": 18, "pago": 4837958.0, "integracion": 452188.0, "total": 5290146.0}, {"hora": 19, "pago": 2790665.0, "integracion": 276072.0, "total": 3066737.0}, {"hora": 20, "pago": 1819183.0, "integracion": 159135.0, "total": 1978318.0}, {"hora": 21, "pago": 1184649.0, "integracion": 102365.0, "total": 1287014.0}, {"hora": 22, "pago": 367134.0, "integracion": 42381.0, "total": 409515.0}, {"hora": 23, "pago": 6712.0, "integracion": 3888.0, "total": 10600.0}], "estaciones": [{"nombre": "Universidades", "pago": 3189798.0, "integracion": 7201.0, "total": 3196999.0}, {"nombre": "Tequendama", "pago": 2760159.0, "integracion": 9770.0, "total": 2769929.0}, {"nombre": "Melendez", "pago": 1460174.0, "integracion": 507772.0, "total": 1967946.0}, {"nombre": "Und. Deport", "pago": 1927308.0, "integracion": 4029.0, "total": 1931337.0}, {"nombre": "Estadio", "pago": 1707550.0, "integracion": 13098.0, "total": 1720648.0}, {"nombre": "P21E", "pago": 1654652.0, "integracion": 14567.0, "total": 1669219.0}, {"nombre": "Ermita", "pago": 1509391.0, "integracion": 7665.0, "total": 1517056.0}, {"nombre": "San Pedro", "pago": 1501722.0, "integracion": 4738.0, "total": 1506460.0}, {"nombre": "Centro", "pago": 1445183.0, "integracion": 8472.0, "total": 1453655.0}, {"nombre": "Petecuy", "pago": 1347525.0, "integracion": 3668.0, "total": 1351193.0}], "kpis": {"total": 79399322.0, "pago": 73853272.0, "integracion": 5546050.0, "promedio_diario": 232842.58651026394, "dias": 341, "estaciones": 187}, "corte": "2026-12-07"}}, "km": {"2026": {"disponible": true, "mensual": [{"mes": 1, "programado": 3109451.2129999227, "ejecutado": 2858844.991999942, "ic": 0.9194049998429781, "dias": 31, "parcial": false}, {"mes": 2, "programado": 3103502.197999971, "ejecutado": 2716310.719999975, "ic": 0.875240469219091, "dias": 28, "parcial": false}, {"mes": 3, "programado": 3448877.7129999925, "ejecutado": 3036200.5539999804, "ic": 0.8803445081730524, "dias": 31, "parcial": false}, {"mes": 4, "programado": 3369621.967000027, "ejecutado": 2995585.643000016, "ic": 0.8889975410704556, "dias": 30, "parcial": false}, {"mes": 5, "programado": 3279063.760000012, "ejecutado": 2900582.008000007, "ic": 0.8845762755159102, "dias": 30, "parcial": false}, {"mes": 6, "programado": 3196043.9629999977, "ejecutado": 2858697.774000001, "ic": 0.8944488270795427, "dias": 29, "parcial": false}, {"mes": 7, "programado": 3454628.416000013, "ejecutado": 3117945.414000006, "ic": 0.902541471481949, "dias": 31, "parcial": false}, {"mes": 8, "programado": 3271839.0920000006, "ejecutado": 2957522.3950000005, "ic": 0.903932715466192, "dias": 31, "parcial": false}, {"mes": 9, "programado": 3488102.918999998, "ejecutado": 3055176.1360000023, "ic": 0.8758847450739466, "dias": 30, "parcial": false}, {"mes": 10, "programado": 3518885.1099999994, "ejecutado": 3120636.2669999995, "ic": 0.8868252783052641, "dias": 31, "parcial": false}, {"mes": 11, "programado": 1628929.334000013, "ejecutado": 1450681.3260000115, "ic": 0.890573517046136, "dias": 16, "parcial": true}, {"mes": 12, "programado": 0.0, "ejecutado": 0.0, "ic": null, "dias": 0, "parcial": false}], "concesionarios": [{"nombre": "BLANCO Y NEGRO MASIVO", "por_tipologia": {"ART": {"programado": 2516698.402999984, "ejecutado": 2253876.90399999, "ic": 0.8955689332155563}, "COM": {"programado": 2052976.101000019, "ejecutado": 1717257.2360000226, "ic": 0.836472102701797}, "PAD": {"programado": 7542668.288000141, "ejecutado": 6897303.650000129, "ic": 0.9144381519432927}}, "total": {"programado": 12112342.792000145, "ejecutado": 10868437.79000014, "ic": 0.8973026916954854}}, {"nombre": "BYNCPC", "por_tipologia": {"COM": {"programado": 1071850.707000027, "ejecutado": 830317.3340000209, "ic": 0.7746576352260596}, "DUA": {"programado": 860224.2650000108, "ejecutado": 822983.3560000111, "ic": 0.95670790686194}}, "total": {"programado": 1932074.9720000378, "ejecutado": 1653300.690000032, "ic": 0.8557124925067348}}, {"nombre": "ETM", "por_tipologia": {"ART": {"programado": 1546024.7549999913, "ejecutado": 1444463.5209999944, "ic": 0.9343081450206161}, "COM": {"programado": 1569505.3180000074, "ejecutado": 1416264.6680000063, "ic": 0.9023637268108955}, "PAD": {"programado": 3827250.5640000124, "ejecutado": 3548648.440000017, "ic": 0.9272056743238631}}, "total": {"programado": 6942780.637000011, "ejecutado": 6409376.629000017, "ic": 0.9231714156202293}}, {"nombre": "GIT MASIVO", "por_tipologia": {"ART": {"programado": 2942754.4399999725, "ejecutado": 2564286.0059999865, "ic": 0.8713897330828632}, "COM": {"programado": 2342236.603999969, "ejecutado": 1969453.0369999825, "ic": 0.840842907858513}, "PAD": {"programado": 8596756.24000002, "ejecutado": 7603329.07700005, "ic": 0.8844416271363339}}, "total": {"programado": 13881747.283999963, "ejecutado": 12137068.12000002, "ic": 0.8743184753110401}}], "tipologias": ["ART", "PAD", "COM", "DUA"], "horas": [{"hora": 0, "programado": 10610.033999999983, "ejecutado": 8244.9}, {"hora": 1, "programado": 192.215, "ejecutado": 192.215}, {"hora": 2, "programado": 44.191, "ejecutado": 44.191}, {"hora": 3, "programado": 0.0, "ejecutado": 0.0}, {"hora": 4, "programado": 293728.5869999986, "ejecutado": 267837.52199999883}, {"hora": 5, "programado": 2249795.047000013, "ejecutado": 2111308.0180000127}, {"hora": 6, "programado": 2534159.656999987, "ejecutado": 2340946.9469999904}, {"hora": 7, "programado": 2424446.594999997, "ejecutado": 2200462.458999999}, {"hora": 8, "programado": 2246604.4029999943, "ejecutado": 2011638.5679999958}, {"hora": 9, "programado": 1858287.6069999964, "ejecutado": 1684090.2849999995}, {"hora": 10, "programado": 1802736.5060000014, "ejecutado": 1639348.4050000017}, {"hora": 11, "programado": 1788857.7260000033, "ejecutado": 1626809.2820000015}, {"hora": 12, "programado": 1787567.4819999915, "ejecutado": 1604499.7139999927}, {"hora": 13, "programado": 1795998.7909999997, "ejecutado": 1571401.014999999}, {"hora": 14, "programado": 1778904.3230000022, "ejecutado": 1536530.4410000003}, {"hora": 15, "programado": 1832343.5289999985, "ejecutado": 1581724.0839999977}, {"hora": 16, "programado": 2186804.4329999923, "ejecutado": 1890287.3369999966}, {"hora": 17, "programado": 2230422.817999989, "ejecutado": 1910891.5839999977}, {"hora": 18, "programado": 2229150.891000004, "ejecutado": 1912467.0390000031}, {"hora": 19, "programado": 1939067.5240000007, "ejecutado": 1678116.222999996}, {"hora": 20, "programado": 1467373.7649999994, "ejecutado": 1317037.8950000016}, {"hora": 21, "programado": 1195800.548000002, "ejecutado": 1083934.1590000028}, {"hora": 22, "programado": 923718.7579999996, "ejecutado": 833809.4679999992}, {"hora": 23, "programado": 291444.9729999996, "ejecutado": 255816.2769999997}, {"hora": 24, "programado": 885.282, "ejecutado": 745.2009999999999}, {"hora": 25, "programado": 0.0, "ejecutado": 0.0}, {"hora": 26, "programado": 0.0, "ejecutado": 0.0}, {"hora": 27, "programado": 0.0, "ejecutado": 0.0}, {"hora": 28, "programado": 0.0, "ejecutado": 0.0}, {"hora": 29, "programado": 0.0, "ejecutado": 0.0}, {"hora": 30, "programado": 0.0, "ejecutado": 0.0}], "kpis": {"programado": 34868945.68500373, "ejecutado": 31068183.22900327, "ic": 0.8909986413029095, "adicionales": 274293.2679999997, "cancelados": 1094589.0600000173, "dias": 318}, "corte": "2026-11-16"}}, "puntualidad": {"2026": {"disponible": true, "mensual": [{"mes": 1, "puntual": 218072.0, "no_puntual": 38070.0, "no_evaluado": 113815.0, "evaluados": 256142.0, "ip": 0.8513715048683933, "dias": 31, "parcial": false}, {"mes": 2, "puntual": 200555.0, "no_puntual": 37952.0, "no_evaluado": 133578.0, "evaluados": 238507.0, "ip": 0.8408767876833804, "dias": 28, "parcial": false}, {"mes": 3, "puntual": 229449.0, "no_puntual": 43227.0, "no_evaluado": 141021.0, "evaluados": 272676.0, "ip": 0.841471196584958, "dias": 31, "parcial": false}, {"mes": 4, "puntual": 230397.0, "no_puntual": 40898.0, "no_evaluado": 129935.0, "evaluados": 271295.0, "ip": 0.8492489725206878, "dias": 30, "parcial": false}, {"mes": 5, "puntual": 229717.0, "no_puntual": 41604.0, "no_evaluado": 136279.0, "evaluados": 271321.0, "ip": 0.8466613347289742, "dias": 31, "parcial": false}, {"mes": 6, "puntual": 221887.0, "no_puntual": 38380.0, "no_evaluado": 128985.0, "evaluados": 260267.0, "ip": 0.8525360495183792, "dias": 30, "parcial": false}, {"mes": 7, "puntual": 239576.0, "no_puntual": 39199.0, "no_evaluado": 130778.0, "evaluados": 278775.0, "ip": 0.8593883956595821, "dias": 31, "parcial": false}, {"mes": 8, "puntual": 183823.0, "no_puntual": 32484.0, "no_evaluado": 191150.0, "evaluados": 216307.0, "ip": 0.8498245549150051, "dias": 31, "parcial": false}, {"mes": 9, "puntual": 194990.0, "no_puntual": 31648.0, "no_evaluado": 188243.0, "evaluados": 226638.0, "ip": 0.8603588100848049, "dias": 30, "parcial": false}, {"mes": 10, "puntual": 204271.0, "no_puntual": 35667.0, "no_evaluado": 180435.0, "evaluados": 239938.0, "ip": 0.8513490985171169, "dias": 31, "parcial": false}, {"mes": 11, "puntual": 198714.0, "no_puntual": 33996.0, "no_evaluado": 146817.0, "evaluados": 232710.0, "ip": 0.8539125950754157, "dias": 30, "parcial": false}, {"mes": 12, "puntual": 7719.0, "no_puntual": 1466.0, "no_evaluado": 4981.0, "evaluados": 9185.0, "ip": 0.8403919433859554, "dias": 1, "parcial": true}], "contratistas": [{"nombre": "BYNCPC", "puntual": 323707.0, "no_puntual": 44176.0, "evaluados": 367883.0, "ip": 0.8799183436038088}, {"nombre": "ETM", "puntual": 484559.0, "no_puntual": 82317.0, "evaluados": 566876.0, "ip": 0.8547883487746879}, {"nombre": "Git Masivo", "puntual": 826372.0, "no_puntual": 142588.0, "evaluados": 968960.0, "ip": 0.8528442866578599}, {"nombre": "Blanco y Negro Masivo", "puntual": 724532.0, "no_puntual": 145510.0, "evaluados": 870042.0, "ip": 0.8327552003236626}], "tipos_vehiculo": [{"nombre": "ART", "puntual": 412228.0, "no_puntual": 39832.0, "evaluados": 452060.0, "ip": 0.9118878025040924}, {"nombre": "DUA", "puntual": 147880.0, "no_puntual": 19818.0, "evaluados": 167698.0, "ip": 0.8818232775584682}, {"nombre": "COM", "puntual": 812020.0, "no_puntual": 128745.0, "evaluados": 940765.0, "ip": 0.8631486077819647}, {"nombre": "PAD", "puntual": 987042.0, "no_puntual": 226196.0, "evaluados": 1213238.0, "ip": 0.8135600764235871}], "ranking_rutas": [{"ruta": "A52", "puntual": 7605.0, "no_puntual": 157.0, "evaluados": 7762.0, "ip": 0.979773254315898}, {"ruta": "A56", "puntual": 6662.0, "no_puntual": 203.0, "evaluados": 6865.0, "ip": 0.9704297159504734}, {"ruta": "A57", "puntual": 18741.0, "no_puntual": 696.0, "evaluados": 19437.0, "ip": 0.9641920049390338}, {"ruta": "E37", "puntual": 33442.0, "no_puntual": 1271.0, "evaluados": 34713.0, "ip": 0.9633854751822084}, {"ruta": "T57", "puntual": 83407.0, "no_puntual": 3184.0, "evaluados": 86591.0, "ip": 0.9632294349297271}, {"ruta": "A21", "puntual": 17298.0, "no_puntual": 837.0, "evaluados": 18135.0, "ip": 0.9538461538461539}, {"ruta": "A03", "puntual": 27504.0, "no_puntual": 1442.0, "evaluados": 28946.0, "ip": 0.9501830995647067}, {"ruta": "A37A", "puntual": 25220.0, "no_puntual": 1450.0, "evaluados": 26670.0, "ip": 0.9456317960254969}, {"ruta": "A72B", "puntual": 13069.0, "no_puntual": 766.0, "evaluados": 13835.0, "ip": 0.9446331767256957}, {"ruta": "A12C", "puntual": 31078.0, "no_puntual": 1933.0, "evaluados": 33011.0, "ip": 0.9414437611705189}], "umbral_rutas": 1000.0, "kpis": {"ip": 0.8505311019947285, "puntual": 2359170.0, "no_puntual": 414591.0, "no_evaluado": 1626017.0, "evaluados": 2773761.0, "dias": 335}, "corte": "2026-12-01", "meta_ip": 0.859}}, "generales": {"demanda": {"anios": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027], "valores": [150196117.0, 146712063.0, 147542463.0, 139622717.0, 142437770.0, 139237771.0, 134028700.0, 67867295.0, 48728422.0, 75962524.0, 77620172.0, 86477774.0, 86646013.0, null, null], "operaciones": [150196117.0, 146712063.0, 147542463.0, 139622717.0, 142437770.0, 139237771.0, 134042343.0, 67857815.0, 48635794.0, 76279829.0, 78055344.0, 86339566.0, 87013078.0, 79399322.0, null], "meta": [null, null, null, null, null, null, null, null, null, null, 78056862.5, 94611185.25, 100599795.0, 114993535.75, 135190000.0]}, "satisfaccion": {"etiquetas": ["2015 S1", "2015 S2", "2016", "2017 S1", "2017 S2", "2018 S1", "2018 S2", "2019 S1", "2019 S2", "2022", "2023", "2024", "2025"], "valores": [0.44, 0.6, 0.56, 0.44, 0.46, 0.5, 0.49, 0.44, 0.47, 0.5, 0.54, 0.65, 0.69]}, "satisfaccion_comparativo": {"etiquetas": ["2015 S1", "2015 S2", "2016", "2017 S1", "2017 S2", "2018 S1", "2018 S2", "2019 S1", "2019 S2", "2022", "2023", "2024", "2025"], "mio": [0.44, 0.6, 0.56, 0.44, 0.46, 0.5, 0.49, 0.44, 0.47, 0.5, 0.54, 0.65, 0.69], "cable": [null, null, null, null, null, null, null, null, null, null, 0.795, 0.82, 0.843]}, "satisfaccion_mio_cable": {"etiquetas": ["2015", "2016", "2017", "2018", "2019", "2022", "2023", "2024", "2025"], "mio": [0.52, 0.56, 0.45, 0.495, 0.45499999999999996, 0.5, 0.54, 0.65, 0.69], "cable": [null, null, null, null, null, null, 0.795, 0.82, 0.843]}, "nsu": {"etiquetas": ["2015 S1", "2015 S2", "2016", "2017 S1", "2017 S2", "2018 S1", "2018 S2", "2019 S1", "2019 S2", "2022", "2023", "2024", "2025", "2026", "2027"], "valores": [0.636, 0.587, 0.649, 0.585, 0.609, 0.592, 0.586, 0.566, 0.6, 0.555, 0.596, 0.627, 0.641, null, null], "meta": [null, null, null, null, null, null, null, null, null, null, 0.596, 0.616, 0.646, 0.676, 0.7]}, "icld": {"anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "tarifa": [286638.13, 149308.05, 107202.53, 181677.49, 208423.52, 248835.0, 276431.21], "capex": [null, null, null, null, null, 8841.0, 17591.0], "fesde": [53153.0, 56341.0, 73428.0, 80668.0, 87876.0, 90698.0, 132965.0], "libre": [114387.87, 165958.95, 72750.47, 84944.51000000001, 102138.48, 118767.0, 34403.34999999998], "total": [454179.0, 371608.0, 253381.0, 347290.0, 398438.0, 467141.0, 461390.56]}, "porcentajes": {"ttu": {"anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "valores": [0.631112689049912, 0.4017891164883425, 0.4230882741799898, 0.5231290564081891, 0.5231015114020249, 0.5326764296004847, 0.5991262803469581]}, "icld": {"anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "valores": [0.2518563605979141, 0.4465968170760587, 0.2871188842099447, 0.244592444354862, 0.2563472359564097, 0.2542422951528553, 0.07456448610478718]}, "fesde": {"anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "valores": [0.1170309503521739, 0.1516140664355988, 0.2897928416100655, 0.232278499236949, 0.2205512526415653, 0.1941555119332279, 0.2881831825948065]}}, "infra": {"etiquetas": ["2008-2011", "2012-2015", "2016-2019", "2020-2023", "2024-2027"], "valores": [33.17693, 13.438121980579957, 28.2521515066, 0.0, 11.486037], "meta": [33.17693, 13.43812198057996, 28.2521515066, 0.0, 11.486037], "anual": {"anios": [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027], "valores": [0.0, 14.897666, 15.703616, 2.575648, 0.4567154, 5.444849, 4.6936608, 2.842896780579957, 3.1013852891, 2.5232277096, 5.4545185079, 17.17302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 11.486037, null], "meta": [33.17693, 33.17693, 33.17693, 33.17693, 13.43812198057996, 13.43812198057996, 13.43812198057996, 13.43812198057996, 28.2521515066, 28.2521515066, 28.2521515066, 28.2521515066, 0.0, 0.0, 0.0, 0.0, 11.486037, 11.486037, 11.486037, 11.486037]}}, "tasa_hurtos": {"anios": [2023, 2024, 2025], "valores": [26.64775905670213, 13.36583044672705, 7.780439625408953], "hurtos": [2080.0, 1154.0, 677.0]}, "icip": {"anios": [2023, 2024, 2025, 2026], "ic": [0.846, 0.918, 0.891, 0.8909986413029121], "ip": [0.774, 0.825, 0.859, 0.8505311019947285], "tasa": [26.64775905670213, 13.36583044672705, 7.780439625408953, null]}, "recaudo": {"anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025], "real": [286638.13, 149308.05, 107202.53, 181677.49, 208423.52, 248835.0, 276431.21], "proyeccion": [288161.705, 149308.049, 107202.5284, 182310.0576, 209574.4644, 250785.5446, 277267.2416]}, "matriz": [{"id": "1", "titulo": "1 · Demanda reportada financiero", "formato": "entero", "valores": [134028700.0, 67867295.0, 48728422.0, 75962524.0, 77620172.0, 86477774.0, 86646013.0, null], "estados": ["ok", "ok", "ok", "ok", "fail", "fail", "fail", "sin_dato"]}, {"id": "2", "titulo": "2 · Satisfacción de usuarios (%)", "formato": "porcentaje", "valores": [0.45499999999999996, null, null, 0.5, 0.54, 0.65, 0.69, null], "estados": ["ok", "sin_dato", "sin_dato", "ok", "ok", "ok", "ok", "sin_dato"]}, {"id": "3", "titulo": "3 · Distribución de ingresos (Total ICLD, millones COP)", "formato": "millones", "valores": [454179.0, 371608.0, 253381.0, 347290.0, 398438.0, 467141.0, 461390.56, null], "estados": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "sin_dato"]}, {"id": "4", "titulo": "4 · Hectáreas de espacio público", "formato": "hectareas", "valores": [17.17302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 11.486037], "estados": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"]}, {"id": "5", "titulo": "5 · % TTU", "formato": "porcentaje", "valores": [0.631112689049912, 0.4017891164883425, 0.4230882741799898, 0.5231290564081891, 0.5231015114020249, 0.5326764296004847, 0.5991262803469581, null], "estados": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "sin_dato"]}, {"id": "6", "titulo": "6 · % ICLD", "formato": "porcentaje", "valores": [0.2518563605979141, 0.4465968170760587, 0.2871188842099447, 0.244592444354862, 0.2563472359564097, 0.2542422951528553, 0.07456448610478718, null], "estados": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "sin_dato"]}, {"id": "7", "titulo": "7 · % Fuente FESDE", "formato": "porcentaje", "valores": [0.1170309503521739, 0.1516140664355988, 0.2897928416100655, 0.232278499236949, 0.2205512526415653, 0.1941555119332279, 0.2881831825948065, null], "estados": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "sin_dato"]}, {"id": "8", "titulo": "8 · Tasa de hurtos por millón", "formato": "tasa", "valores": [null, null, null, null, 26.64775905670213, 13.36583044672705, 7.780439625408953, null], "estados": ["sin_dato", "sin_dato", "sin_dato", "sin_dato", "ok", "ok", "ok", "sin_dato"]}, {"id": "9", "titulo": "9 · % IC (histórico + 2026)", "formato": "porcentaje", "valores": [null, null, null, null, 0.846, 0.918, 0.891, 0.8909986413029121], "estados": ["sin_dato", "sin_dato", "sin_dato", "sin_dato", "fail", "fail", "fail", "fail"]}, {"id": "10", "titulo": "10 · % IP (histórico + 2026)", "formato": "porcentaje", "valores": [null, null, null, null, 0.774, 0.825, 0.859, 0.8505311019947285], "estados": ["sin_dato", "sin_dato", "sin_dato", "sin_dato", "fail", "fail", "ok", "fail"]}], "matriz_anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]}, "traza": {"bateria": {"fuente": "fact_metas (Metas_Anuales.pbix) · fact_km_ejecutados · fact_puntualidad", "corte": "Metas 2026-12-16 · Km 2026-11-16 · Puntualidad 2026-12-01", "formula": "10 indicadores generales de Metas_Anuales.pbix; % IC e % IP incorporan 2026 con la lógica unificada."}, "usos": {"fuente": "fact_usos + dim_calendario", "corte": "2026-12-07", "formula": "Σ(uso_pago + integración) por mes, día tipo (HAB/SAB/FES), hora (0–23) y estación."}, "km": {"fuente": "fact_km_ejecutados", "corte": "2026-11-16", "formula": "Programado = Σ kms A_CUMPLIR; Ejecutado = Σ kms EJECUTADO_REAL; IC = Ejecutado / Programado por concesionario, tipología y hora."}, "puntualidad": {"fuente": "fact_puntualidad", "corte": "2026-12-01", "formula": "IP = Σ viajes 'Puntual' / Σ viajes ('Puntual' + 'No Puntual'); 'No Evaluado' se excluye del denominador."}, "metas": {"fuente": "fact_metas (Metas_Anuales · hoja Datos)", "corte": "2026-12-16", "formula": "Series anuales/semestrales de fact_metas por hoja e indicador."}, "financiero": {"fuente": "fact_metas (hojas Icld y Demanda)", "corte": "2026-12-16", "formula": "Distribución ingresos = Tarifa usuario + Reducción CAPEX + Fuente FESDE + Libre Destinación (millones COP)."}}, "fuente": "DuckDB · base_datos.duckdb"};
-const MESES = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
-const ESTADO = { anio: DATOS.anio_defecto, activa: "bateria", render: {} };
-let P = {};
-
-function paleta() {
-  const raiz = getComputedStyle(document.documentElement);
-  const v = n => raiz.getPropertyValue(n).trim();
-  return {
-    blue: v("--chart-1"), orange: v("--chart-2"), green: v("--chart-3"), purple: v("--chart-4"),
-    meta: v("--meta-line"), grid: v("--grid"), axis: v("--axis"), surface: v("--surface"),
-    surface2: v("--surface-2"), ink: v("--ink"), heading: v("--heading"),
-    muted: v("--muted"), fail: v("--fail-bg"), curso: v("--curso-bg")
-  };
-}
-
-function esc(txt) {
-  return String(txt == null ? "" : txt)
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-const fmt = (v, d = 0) => v == null || isNaN(v) ? "—" :
-  new Intl.NumberFormat("es-CO", { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
-const pct = v => v == null || isNaN(v) ? "—" : (Number(v) * 100).toFixed(1).replace(".", ",") + " %";
-
-function fmtVal(v, formato) {
-  if (v == null || isNaN(v)) return "—";
-  const n = Number(v);
-  if (formato === "porcentaje") return pct(n);
-  if (formato === "entero") return fmt(n, 0);
-  if (formato === "millones") return fmt(n, 1);
-  if (formato === "hectareas") return fmt(n, 2) + " ha";
-  if (formato === "tasa") return fmt(n, 2);
-  return fmt(n, 2);
-}
-
-function fmtEje(v, formato) {
-  if (v == null || isNaN(v)) return "";
-  const n = Number(v);
-  if (formato === "porcentaje") {
-    const pc = n * 100;
-    const dec = Math.abs(pc - Math.round(pc)) < 0.05 ? 0 : 1;
-    return fmt(pc, dec) + " %";
-  }
-  if (formato === "hectareas") return fmt(n, 1) + " ha";
-  if (formato === "millones") return fmt(n, 0);
-  if (formato === "tasa") return fmt(n, 1);
-  if (Math.abs(n) >= 1000000) return fmt(n / 1000000, 0) + " M";
-  if (Math.abs(n) >= 10000) return fmt(n / 1000, 0) + " k";
-  return fmt(n, 0);
-}
-
-function fmtCompacto(v, formato) {
-  if (v == null || isNaN(v)) return "—";
-  const n = Number(v);
-  if (formato === "porcentaje") return pct(n);
-  if (Math.abs(n) >= 1000000) return fmt(n / 1000000, 2) + " M";
-  if (Math.abs(n) >= 10000) return fmt(n / 1000, 0) + " k";
-  return fmt(n, 0);
-}
-
-function nodo(tag, attrs, parent) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v !== null && v !== undefined) el.setAttribute(k, v);
-  }
-  if (parent) parent.appendChild(el);
-  return el;
-}
-
-function svgBase(w, h, aria) {
-  const svg = nodo("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": aria || "" });
-  return svg;
-}
-
-let SVG_UID = 0;
-function uidGrafica() {
-  SVG_UID += 1;
-  return "viz" + SVG_UID;
-}
-
-function gradienteVertical(defs, id, color, opTop, opBottom) {
-  const g = nodo("linearGradient", { id, x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-  nodo("stop", { offset: "0%", "stop-color": color, "stop-opacity": opTop }, g);
-  nodo("stop", { offset: "100%", "stop-color": color, "stop-opacity": opBottom }, g);
-  return `url(#${id})`;
-}
-
-function rutaSuave(puntos) {
-  if (!puntos.length) return "";
-  if (puntos.length === 1) {
-    return `M ${puntos[0].x.toFixed(1)} ${puntos[0].y.toFixed(1)}`;
-  }
-  let d = `M ${puntos[0].x.toFixed(1)} ${puntos[0].y.toFixed(1)}`;
-  for (let i = 0; i < puntos.length - 1; i++) {
-    const a = puntos[i], b = puntos[i + 1];
-    const cx = ((a.x + b.x) / 2).toFixed(1);
-    d += ` C ${cx} ${a.y.toFixed(1)}, ${cx} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-  }
-  return d;
-}
-
-function rutaBarra(x, y, w, h, r) {
-  const rr = Math.max(0, Math.min(r, w / 2, h));
-  return `M ${x.toFixed(1)} ${(y + h).toFixed(1)} L ${x.toFixed(1)} ${(y + rr).toFixed(1)} Q ${x.toFixed(1)} ${y.toFixed(1)} ${(x + rr).toFixed(1)} ${y.toFixed(1)} L ${(x + w - rr).toFixed(1)} ${y.toFixed(1)} Q ${(x + w).toFixed(1)} ${y.toFixed(1)} ${(x + w).toFixed(1)} ${(y + rr).toFixed(1)} L ${(x + w).toFixed(1)} ${(y + h).toFixed(1)} Z`;
-}
-
-function segmentosContiguos(valores, xPos, yPos) {
-  const segmentos = [];
-  let actual = [];
-  (valores || []).forEach((v, i) => {
-    if (v == null || isNaN(v)) {
-      if (actual.length) { segmentos.push(actual); actual = []; }
-      return;
-    }
-    const valor = Number(v);
-    actual.push({ x: xPos(i), y: yPos(valor), i, v: valor });
-  });
-  if (actual.length) segmentos.push(actual);
-  return segmentos;
-}
-
-function ultimoIndiceValido(valores) {
-  for (let i = (valores || []).length - 1; i >= 0; i--) {
-    if (valores[i] != null && !isNaN(valores[i])) return i;
-  }
-  return -1;
-}
-
-function colorSerie(s) {
-  return s.rol === "meta" ? P.meta : (s.color || P.blue);
-}
-
-function crearLeyenda(series, tipo) {
-  const legend = document.createElement("div");
-  legend.className = "legend";
-  series.forEach(s => {
-    const item = document.createElement("span");
-    const i = document.createElement("i");
-    const color = colorSerie(s);
-    if (s.rol === "meta") {
-      i.className = "dash";
-      i.style.color = color;
-    } else if (tipo === "barras") {
-      i.className = "solid";
-      i.style.background = color;
-    } else {
-      i.style.color = color;
-    }
-    item.append(i, document.createTextNode(s.nombre));
-    legend.appendChild(item);
-  });
-  return legend;
-}
-
-function vacio(host, msg) {
-  host.innerHTML = "";
-  const div = document.createElement("div");
-  div.className = "vacio";
-  div.textContent = msg || "Sin datos disponibles para este periodo.";
-  host.appendChild(div);
-}
-
-function escalaNice(min, max, formato) {
-  if (!isFinite(min) || !isFinite(max)) return { min: 0, max: 1, ticks: [0, 0.5, 1] };
-  let lo = min, hi = max;
-  const esPct = formato === "porcentaje";
-  if (hi === lo) {
-    const pad = esPct ? 0.02 : Math.max(1, Math.abs(hi) * 0.08);
-    lo = Math.max(0, lo - pad);
-    hi = hi + pad;
-  } else {
-    const pad = (hi - lo) * 0.12;
-    lo = lo - pad;
-    hi = hi + pad;
-  }
-  if (!esPct || lo < 0) lo = Math.max(0, lo);
-  if (esPct && max <= 1.001) { hi = Math.min(hi, 1); }
-  const bruto = (hi - lo) / 4 || 1;
-  const mag = Math.pow(10, Math.floor(Math.log10(bruto)));
-  const norm = bruto / mag;
-  const paso = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
-  lo = Math.floor(lo / paso) * paso;
-  hi = Math.ceil(hi / paso) * paso;
-  if (lo < 0) lo = 0;
-  if (esPct && max <= 1.001 && hi > 1) hi = 1;
-  const ticks = [];
-  for (let v = lo; v <= hi + paso * 1e-6; v += paso) ticks.push(Number(v.toFixed(10)));
-  if (!ticks.length) ticks.push(lo, hi);
-  return { min: lo, max: hi, ticks };
-}
-
-const tip = document.getElementById("tip");
-function mostrarTip(evento, html) {
-  tip.innerHTML = html;
-  tip.style.opacity = "1";
-  const x = Math.min(evento.clientX + 14, window.innerWidth - 290);
-  const y = Math.max(evento.clientY - 12, 8);
-  tip.style.left = x + "px";
-  tip.style.top = y + "px";
-}
-function ocultarTip() { tip.style.opacity = "0"; }
-
-function conectarTip(el, html) {
-  el.addEventListener("mouseenter", e => mostrarTip(e, html));
-  el.addEventListener("mousemove", e => mostrarTip(e, html));
-  el.addEventListener("mouseleave", ocultarTip);
-  el.addEventListener("focus", () => {
-    const r = el.getBoundingClientRect();
-    mostrarTip({ clientX: r.left + r.width / 2, clientY: r.top }, html);
-  });
-  el.addEventListener("blur", ocultarTip);
-}
-
-function tablaDatos(x, series, formato) {
-  const det = document.createElement("details");
-  det.className = "tabla-datos";
-  const sum = document.createElement("summary");
-  sum.textContent = "Ver datos";
-  det.appendChild(sum);
-  const table = document.createElement("table");
-  const thead = document.createElement("thead");
-  const hr = document.createElement("tr");
-  const th0 = document.createElement("th"); th0.scope = "col"; th0.textContent = "Periodo"; hr.appendChild(th0);
-  series.forEach(s => { const th = document.createElement("th"); th.scope = "col"; th.textContent = s.nombre; hr.appendChild(th); });
-  thead.appendChild(hr); table.appendChild(thead);
-  const tbody = document.createElement("tbody");
-  x.forEach((lbl, i) => {
-    const tr = document.createElement("tr");
-    const td0 = document.createElement("td"); td0.textContent = lbl; tr.appendChild(td0);
-    series.forEach(s => {
-      const td = document.createElement("td");
-      const v = (s.valores || [])[i];
-      td.textContent = fmtVal(v, formato);
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
-  det.appendChild(table);
-  return det;
-}
-
-function tablaPlana(x, series, formato) {
-  const table = document.createElement("table");
-  table.className = "tabla-modal";
-  const thead = document.createElement("thead");
-  const hr = document.createElement("tr");
-  const th0 = document.createElement("th"); th0.scope = "col"; th0.textContent = "Periodo"; hr.appendChild(th0);
-  series.forEach(s => { const th = document.createElement("th"); th.scope = "col"; th.textContent = s.nombre; hr.appendChild(th); });
-  thead.appendChild(hr); table.appendChild(thead);
-  const tbody = document.createElement("tbody");
-  x.forEach((lbl, i) => {
-    const tr = document.createElement("tr");
-    const td0 = document.createElement("td"); td0.textContent = lbl; tr.appendChild(td0);
-    series.forEach(s => {
-      const td = document.createElement("td");
-      const v = (s.valores || [])[i];
-      td.textContent = fmtVal(v, formato);
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  table.appendChild(tbody);
-  return table;
-}
-
-function graficoLineas(host, cfg) {
-  host.innerHTML = "";
-  const x = cfg.x || [];
-  const series = (cfg.series || []).map(s => ({ ...s }));
-  const vals = [];
-  series.forEach(s => (s.valores || []).forEach(v => { if (v != null && !isNaN(v)) vals.push(Number(v)); }));
-  if (!x.length || !vals.length) { vacio(host, cfg.vacio || "Sin datos disponibles para este periodo."); return; }
-  const w = Math.max(host.clientWidth || 520, 280);
-  const h = cfg.alto || 250;
-  const fmt = cfg.formato || "entero";
-  const escY = escalaNice(Math.min(...vals), Math.max(...vals), fmt);
-  const m = { t: 18, r: 16, b: x.length > 8 ? 46 : 30, l: fmt === "porcentaje" ? 54 : 62 };
-  const iw = w - m.l - m.r, ih = h - m.t - m.b;
-  const xPos = i => x.length === 1 ? m.l + iw / 2 : m.l + (i / (x.length - 1)) * iw;
-  const yPos = v => m.t + ih - ((v - escY.min) / ((escY.max - escY.min) || 1)) * ih;
-
-  const wrap = document.createElement("div");
-  wrap.className = "chart";
-  wrap.appendChild(crearLeyenda(series, "linea"));
-
-  const uid = uidGrafica();
-  const svg = svgBase(w, h, cfg.aria || cfg.titulo || "Gráfico de líneas");
-  wrap.appendChild(svg);
-  const defs = nodo("defs", {}, svg);
-  const fondo = gradienteVertical(defs, `fondo-${uid}`, P.blue, 0.11, 0);
-  nodo("rect", { x: m.l, y: m.t, width: iw, height: ih, rx: 10, fill: fondo }, svg);
-
-  escY.ticks.forEach(t => {
-    const y = yPos(t);
-    const esBase = Math.abs(t - escY.min) < 1e-9;
-    nodo("line", {
-      x1: m.l, x2: m.l + iw, y1: y, y2: y, stroke: P.grid,
-      "stroke-width": esBase ? 1.2 : 1, "stroke-dasharray": esBase ? null : "2 4",
-      opacity: esBase ? 0.95 : 0.8
-    }, svg);
-    const tx = nodo("text", { x: m.l - 9, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: P.axis }, svg);
-    tx.textContent = fmtEje(t, fmt);
-  });
-  const paso = x.length > 16 ? Math.ceil(x.length / 10) : (x.length > 12 ? 2 : 1);
-  const rotar = x.length > 8;
-  x.forEach((lbl, i) => {
-    if (i % paso !== 0 && i !== x.length - 1) return;
-    const attrs = {
-      x: xPos(i), y: m.t + ih + (rotar ? 18 : 19),
-      "text-anchor": rotar ? "end" : "middle", "font-size": 10.5, fill: P.axis
-    };
-    if (rotar) attrs.transform = `rotate(-35 ${xPos(i)} ${m.t + ih + 17})`;
-    const t = nodo("text", attrs, svg);
-    t.textContent = lbl;
-  });
-
-  const seriesNoMeta = series.filter(s => s.rol !== "meta");
-  const primerNoMeta = series.findIndex(s => s.rol !== "meta");
-  const puntoRefs = series.map(() => []);
-  series.forEach((s, si) => {
-    const color = colorSerie(s);
-    const meta = s.rol === "meta";
-    const segmentos = segmentosContiguos(s.valores, xPos, yPos);
-    if (!segmentos.length) return;
-    if (!meta) {
-      const areaId = `area-${uid}-${si}`;
-      const opTop = seriesNoMeta.length === 1 ? 0.30 : (si === primerNoMeta ? 0.18 : 0.10);
-      const relleno = gradienteVertical(defs, areaId, color, opTop, 0.01);
-      segmentos.forEach(seg => {
-        if (seg.length < 2) return;
-        const dLinea = rutaSuave(seg);
-        const dArea = `${dLinea} L ${seg[seg.length - 1].x.toFixed(1)} ${(m.t + ih).toFixed(1)} L ${seg[0].x.toFixed(1)} ${(m.t + ih).toFixed(1)} Z`;
-        nodo("path", { d: dArea, fill: relleno, stroke: "none" }, svg);
-      });
-    }
-    segmentos.forEach(seg => {
-      nodo("path", {
-        d: rutaSuave(seg), fill: "none", stroke: color,
-        "stroke-width": meta ? 2.0 : 2.7,
-        "stroke-dasharray": meta ? "6 5" : null,
-        "stroke-linejoin": "round", "stroke-linecap": "round", opacity: meta ? 0.95 : 1
-      }, svg);
-    });
-    const ultimo = ultimoIndiceValido(s.valores);
-    (s.valores || []).forEach((v, i) => {
-      if (v == null || isNaN(v)) return;
-      const valor = Number(v);
-      const esUltimo = i === ultimo;
-      const rBase = esUltimo ? 4.4 : 3.2;
-      if (esUltimo) {
-        nodo("circle", { cx: xPos(i), cy: yPos(valor), r: 9, fill: color, opacity: 0.14, "pointer-events": "none" }, svg);
-      }
-      const html = `<b>${esc(x[i])}</b><br><span style="color:${color}">●</span> ${esc(s.nombre)}: ${fmtVal(valor, fmt)}`;
-      const c = nodo("circle", {
-        cx: xPos(i), cy: yPos(valor), r: rBase, fill: color, stroke: P.surface,
-        "stroke-width": 1.8, tabindex: 0, role: "img",
-        "aria-label": `${x[i]} ${s.nombre}: ${fmtVal(valor, fmt)}`
-      }, svg);
-      conectarTip(c, html);
-      puntoRefs[si][i] = { el: c, rBase, color };
-    });
-  });
-
-  if (seriesNoMeta.length === 1) {
-    const s = seriesNoMeta[0];
-    const idx = ultimoIndiceValido(s.valores);
-    if (idx >= 0) {
-      const valor = Number(s.valores[idx]);
-      const color = colorSerie(s);
-      const texto = fmtVal(valor, fmt);
-      const ancho = Math.max(44, texto.length * 6.6 + 18);
-      const px = xPos(idx), py = yPos(valor);
-      const lx = Math.max(m.l + 2, px - ancho - 8);
-      let ly = py - 28;
-      if (ly < m.t + 2) ly = Math.min(py + 12, m.t + ih - 22);
-      const g = nodo("g", { "pointer-events": "none" }, svg);
-      nodo("rect", { x: lx, y: ly, width: ancho, height: 20, rx: 6, fill: P.surface2, stroke: color, "stroke-width": 1, "stroke-opacity": 0.45 }, g);
-      nodo("circle", { cx: lx + 9, cy: ly + 10, r: 2.5, fill: color }, g);
-      const tx = nodo("text", { x: lx + 16, y: ly + 13.5, "font-size": 10.5, "font-weight": 700, fill: P.heading }, g);
-      tx.textContent = texto;
-    }
-  }
-
-  const guia = nodo("line", {
-    x1: m.l, x2: m.l, y1: m.t, y2: m.t + ih, stroke: P.ink, "stroke-width": 1,
-    "stroke-dasharray": "3 4", opacity: 0, "pointer-events": "none"
-  }, svg);
-  let activo = -1;
-  function resaltar(idx) {
-    if (activo === idx) return;
-    activo = idx;
-    if (idx < 0 || idx >= x.length) {
-      guia.setAttribute("opacity", "0");
-      puntoRefs.forEach(fila => fila.forEach(ref => {
-        if (!ref) return;
-        ref.el.setAttribute("r", ref.rBase);
-        ref.el.setAttribute("stroke-width", 1.8);
-        ref.el.style.filter = "";
-      }));
-      return;
-    }
-    const gx = xPos(idx);
-    guia.setAttribute("x1", gx);
-    guia.setAttribute("x2", gx);
-    guia.setAttribute("opacity", "0.55");
-    puntoRefs.forEach(fila => fila.forEach((ref, i) => {
-      if (!ref) return;
-      const on = i === idx;
-      ref.el.setAttribute("r", on ? Math.max(ref.rBase + 1.8, 5.4) : ref.rBase);
-      ref.el.setAttribute("stroke-width", on ? 2.2 : 1.8);
-      ref.el.style.filter = on ? `drop-shadow(0 0 6px ${ref.color})` : "";
-    }));
-  }
-
-  const overlay = nodo("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
-  overlay.style.cursor = "crosshair";
-  overlay.addEventListener("mousemove", e => {
-    const r = svg.getBoundingClientRect();
-    if (!r.width) return;
-    const px = (e.clientX - r.left) * (w / r.width);
-    let idx = x.length === 1 ? 0 : Math.round(((px - m.l) / iw) * (x.length - 1));
-    idx = Math.max(0, Math.min(x.length - 1, idx));
-    resaltar(idx);
-    let html = `<b>${esc(x[idx])}</b>`;
-    series.forEach(s => {
-      const v = (s.valores || [])[idx];
-      if (v == null || isNaN(v)) return;
-      const color = colorSerie(s);
-      html += `<br><span style="color:${color}">●</span> ${esc(s.nombre)}: ${fmtVal(v, fmt)}`;
-    });
-    mostrarTip(e, html);
-  });
-  overlay.addEventListener("mouseleave", () => { resaltar(-1); ocultarTip(); });
-  if (cfg.tabla !== false) wrap.appendChild(tablaDatos(x, series, fmt));
-  host.appendChild(wrap);
-}
-
-function graficoBarras(host, cfg) {
-  host.innerHTML = "";
-  const x = cfg.x || [];
-  const series = cfg.series || [];
-  const seriesBarras = series.filter(s => s.rol !== "meta");
-  const seriesMeta = series.filter(s => s.rol === "meta");
-  const vals = [];
-  series.forEach(s => (s.valores || []).forEach(v => { if (v != null && !isNaN(v)) vals.push(Number(v)); }));
-  if (!x.length || !vals.length) { vacio(host, cfg.vacio || "Sin datos disponibles para este periodo."); return; }
-  const w = Math.max(host.clientWidth || 520, 280);
-  const h = cfg.alto || 250;
-  const fmt = cfg.formato || "entero";
-  let maxVal = Math.max(...vals);
-  if (cfg.apiladas) {
-    maxVal = Math.max(...x.map((_, i) => seriesBarras.reduce((acc, s) => acc + (Number((s.valores || [])[i]) || 0), 0)));
-  }
-  const escY = escalaNice(0, maxVal * 1.04, fmt);
-  const m = {
-    t: 18, r: 16,
-    b: x.some(l => String(l).length > 4) || x.length > 12 ? 44 : 30,
-    l: fmt === "porcentaje" ? 54 : 62
-  };
-  const iw = w - m.l - m.r, ih = h - m.t - m.b;
-  const yPos = v => m.t + ih - ((v - escY.min) / ((escY.max - escY.min) || 1)) * ih;
-
-  const wrap = document.createElement("div");
-  wrap.className = "chart";
-  wrap.appendChild(crearLeyenda(series, "barras"));
-
-  const uid = uidGrafica();
-  const svg = svgBase(w, h, cfg.aria || "Gráfico de barras");
-  wrap.appendChild(svg);
-  const defs = nodo("defs", {}, svg);
-  const fondo = gradienteVertical(defs, `fondo-${uid}`, P.blue, 0.10, 0);
-  nodo("rect", { x: m.l, y: m.t, width: iw, height: ih, rx: 10, fill: fondo }, svg);
-
-  escY.ticks.forEach(t => {
-    const y = yPos(t);
-    const esBase = Math.abs(t - escY.min) < 1e-9;
-    nodo("line", {
-      x1: m.l, x2: m.l + iw, y1: y, y2: y, stroke: P.grid,
-      "stroke-width": esBase ? 1.2 : 1, "stroke-dasharray": esBase ? null : "2 4",
-      opacity: esBase ? 0.95 : 0.8
-    }, svg);
-    const tx = nodo("text", { x: m.l - 9, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: P.axis }, svg);
-    tx.textContent = fmtEje(t, fmt);
-  });
-
-  const banda = iw / x.length;
-  const maxGrupo = seriesBarras.length <= 1 ? 64 : 88;
-  const anchoGrupo = Math.min(banda * 0.72, maxGrupo);
-  const offsetGrupo = (banda - anchoGrupo) / 2;
-  const gapBarra = cfg.apiladas ? 0 : Math.min(4, anchoGrupo * 0.06);
-  const anchoBarra = cfg.apiladas
-    ? anchoGrupo
-    : (anchoGrupo - gapBarra * Math.max(seriesBarras.length - 1, 0)) / Math.max(seriesBarras.length, 1);
-
-  const bandaActiva = nodo("rect", {
-    x: m.l, y: m.t, width: banda, height: ih, rx: 8, fill: P.blue, opacity: 0, "pointer-events": "none"
-  }, svg);
-
-  const rotar = x.some(l => String(l).length > 4) || x.length > 12;
-  x.forEach((lbl, i) => {
-    const cx = m.l + banda * i + banda / 2;
-    const attrs = {
-      x: cx, y: m.t + ih + (rotar ? 18 : 19),
-      "text-anchor": rotar ? "end" : "middle", "font-size": 10.5, fill: P.axis
-    };
-    if (rotar) attrs.transform = `rotate(-35 ${cx} ${m.t + ih + 16})`;
-    const t = nodo("text", attrs, svg);
-    t.textContent = lbl;
-  });
-
-  const gradientes = seriesBarras.map((s, j) => {
-    const id = `bar-${uid}-${j}`;
-    gradienteVertical(defs, id, s.color || P.blue, 1, 0.58);
-    return `url(#${id})`;
-  });
-
-  x.forEach((lbl, i) => {
-    const extra = cfg.detalles && cfg.detalles[i] ? `<br>${cfg.detalles[i]}` : "";
-    let acumulado = 0;
-    seriesBarras.forEach((s, j) => {
-      const raw = (s.valores || [])[i];
-      if (raw == null || isNaN(raw)) return;
-      const valor = Number(raw);
-      if (valor === 0) return;
-      let x0, y0, alto;
-      if (cfg.apiladas) {
-        const base = yPos(acumulado);
-        const tope = yPos(acumulado + valor);
-        const gapY = acumulado > 0 ? 1.4 : 0;
-        y0 = tope;
-        alto = Math.max(base - tope - gapY, 1);
-        x0 = m.l + banda * i + offsetGrupo;
-        acumulado += valor;
-      } else {
-        alto = Math.max((valor / ((escY.max - escY.min) || 1)) * ih, 1);
-        y0 = m.t + ih - alto;
-        x0 = m.l + banda * i + offsetGrupo + j * (anchoBarra + gapBarra);
-      }
-      const radio = cfg.apiladas ? 3 : Math.min(6, anchoBarra * 0.36);
-      const barra = nodo("path", {
-        d: rutaBarra(x0, y0, anchoBarra, alto, radio),
-        fill: gradientes[j] || (s.color || P.blue), tabindex: 0, role: "img",
-        "aria-label": `${lbl} ${s.nombre}: ${fmtVal(valor, fmt)}`
-      }, svg);
-      conectarTip(barra, `<b>${esc(lbl)}</b><br><span style="color:${s.color || P.blue}">●</span> ${esc(s.nombre)}: ${fmtVal(valor, fmt)}${extra}`);
-    });
-  });
-
-  seriesMeta.forEach(s => {
-    const xPosBanda = i => m.l + banda * i + banda / 2;
-    const segmentos = segmentosContiguos(s.valores, xPosBanda, yPos);
-    segmentos.forEach(seg => {
-      nodo("path", {
-        d: rutaSuave(seg), fill: "none", stroke: P.meta, "stroke-width": 2,
-        "stroke-dasharray": "6 5", "stroke-linejoin": "round", "stroke-linecap": "round"
-      }, svg);
-    });
-    (s.valores || []).forEach((v, i) => {
-      if (v == null || isNaN(v)) return;
-      const c = nodo("circle", {
-        cx: xPosBanda(i), cy: yPos(Number(v)), r: 4, fill: P.meta,
-        stroke: P.surface, "stroke-width": 1.8, tabindex: 0, role: "img",
-        "aria-label": `${x[i]} ${s.nombre}: ${fmtVal(Number(v), fmt)}`
-      }, svg);
-      conectarTip(c, `<b>${esc(x[i])}</b><br><span style="color:${P.meta}">●</span> ${esc(s.nombre)}: ${fmtVal(Number(v), fmt)}`);
-    });
-  });
-
-  const overlay = nodo("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
-  overlay.style.cursor = "crosshair";
-  overlay.addEventListener("mousemove", e => {
-    const r = svg.getBoundingClientRect();
-    if (!r.width) return;
-    const px = (e.clientX - r.left) * (w / r.width);
-    let idx = Math.floor((px - m.l) / banda);
-    idx = Math.max(0, Math.min(x.length - 1, idx));
-    bandaActiva.setAttribute("x", m.l + banda * idx);
-    bandaActiva.setAttribute("opacity", "0.08");
-    let html = `<b>${esc(x[idx])}</b>`;
-    series.forEach(s => {
-      const v = (s.valores || [])[idx];
-      if (v == null || isNaN(v)) return;
-      const color = colorSerie(s);
-      html += `<br><span style="color:${color}">●</span> ${esc(s.nombre)}: ${fmtVal(v, fmt)}`;
-    });
-    if (cfg.detalles && cfg.detalles[idx]) html += `<br>${cfg.detalles[idx]}`;
-    mostrarTip(e, html);
-  });
-  overlay.addEventListener("mouseleave", () => {
-    bandaActiva.setAttribute("opacity", "0");
-    ocultarTip();
-  });
-  if (cfg.tabla !== false) wrap.appendChild(tablaDatos(x, series, fmt));
-  host.appendChild(wrap);
-}
-
-function renderKpis(host, items) {
-  host.innerHTML = "";
-  items.forEach(it => {
-    const card = document.createElement("article");
-    card.className = "kpi" + (it.estado ? " " + it.estado : "");
-    const lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = it.lbl;
-    const val = document.createElement("strong"); val.className = "val"; val.textContent = it.val;
-    const sub = document.createElement("span"); sub.className = "sub"; sub.textContent = it.sub || "";
-    card.append(lbl, val, sub);
-    host.appendChild(card);
-  });
-}
-
-function renderRanking(host, items, opts) {
-  host.innerHTML = "";
-  if (!items || !items.length) { vacio(host, opts.vacio || "Sin datos disponibles."); return; }
-  const max = Math.max(...items.map(it => Math.abs(Number(it.value) || 0)), 1e-9);
-  const ol = document.createElement("ol");
-  ol.className = "rank";
-  items.forEach((it, idx) => {
-    const li = document.createElement("li");
-    const pos = document.createElement("span"); pos.className = "rank-pos"; pos.textContent = String(idx + 1);
-    const name = document.createElement("span"); name.className = "rank-name";
-    const strong = document.createElement("span"); strong.textContent = it.label;
-    name.appendChild(strong);
-    if (it.sub) { const em = document.createElement("em"); em.textContent = it.sub; name.appendChild(em); }
-    const bar = document.createElement("span"); bar.className = "rank-bar";
-    const fill = document.createElement("i");
-    fill.style.width = Math.max(2, (Math.abs(Number(it.value) || 0) / max) * 100).toFixed(1) + "%";
-    if (opts.color) fill.style.background = opts.color;
-    bar.appendChild(fill);
-    const val = document.createElement("span"); val.className = "rank-val";
-    val.textContent = fmtVal(it.value, opts.formato || "entero");
-    li.append(pos, name, bar, val);
-    ol.appendChild(li);
-  });
-  host.appendChild(ol);
-}
-
-function renderFichas() {
-  const body = document.getElementById("fichas-body");
-  body.innerHTML = (DATOS.fichas || []).map(f =>
-    `<tr><td>${esc(f.indicador)}</td><td><code>${esc(f.formula)}</code></td><td>${esc(f.periodicidad)}</td><td>${esc(f.fuente)}</td></tr>`
-  ).join("");
-}
-
-function valorPorAnio(etiquetas, valores, anio) {
-  const ets = (etiquetas || []).map(String);
-  const vals = valores || [];
-  const hits = [];
-  ets.forEach((et, i) => {
-    if (vals[i] == null || isNaN(vals[i])) return;
-    const tokens = et.split(/\s+/);
-    if (tokens[0] === String(anio)) hits.push(Number(vals[i]));
-  });
-  if (!hits.length) return null;
-  return hits.reduce((a, b) => a + b, 0) / hits.length;
-}
-
-function renderResumen() {
-  const thead = document.getElementById("matriz-anual-head");
-  const tbody = document.getElementById("matriz-anual-body");
-  const cols = document.getElementById("matriz-anual-cols");
-  if (!tbody || !thead) return;
-  const anios = (DATOS.generales && DATOS.generales.matriz_anios) || [];
-  if (cols) {
-    cols.innerHTML = '<col class="col-indicador">' +
-      anios.map(() => '<col class="col-anio">').join("");
-  }
-  let head = '<tr><th class="sticky-1" scope="col">Indicador</th>';
-  anios.forEach((anio, i) => {
-    const esUltimo = i === anios.length - 1;
-    head += `<th scope="col"${esUltimo ? ' title="Incluye operación del año en curso cuando existe"' : ""}>${anio}</th>`;
-  });
-  thead.innerHTML = head + "</tr>";
-  tbody.innerHTML = "";
-  const indicadores = (DATOS.generales && DATOS.generales.matriz) || [];
-  if (!indicadores.length) {
-    tbody.innerHTML = `<tr><td colspan="${anios.length + 1}" class="vacio-cell">Sin datos anuales disponibles.</td></tr>`;
-    return;
-  }
-  indicadores.forEach(ind => {
-    const tr = document.createElement("tr");
-    const tdName = document.createElement("td");
-    tdName.className = "sticky-1";
-    tdName.textContent = ind.titulo;
-    tr.appendChild(tdName);
-    (ind.valores || []).forEach((v, i) => {
-      const estado = (ind.estados || [])[i] || "sin_dato";
-      const cls = estado === "fail" ? "est-fail" : estado === "sin_dato" ? "est-nodata" : "est-ok";
-      const td = document.createElement("td");
-      td.className = "num " + cls + (i === anios.length - 1 ? " col-2026" : "");
-      td.textContent = v == null ? "—" : fmtVal(v, ind.formato);
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-}
-
-function renderBateria() {
-  renderResumen();
-  renderGenerales();
-}
-
-function pintarVacios(ids, msg) {
-  ids.forEach(id => { const el = document.getElementById(id); if (el) vacio(el, msg); });
-}
-
-function kpisDemandaFinanciera() {
-  const h = DATOS.generales || {};
-  const d = h.demanda || { anios: [], valores: [], meta: [], operaciones: [] };
-  const items = [];
-  if ((d.anios || []).length) {
-    let idx = -1;
-    for (let i = d.anios.length - 1; i >= 0; i--) {
-      if (d.valores && d.valores[i] != null && !isNaN(d.valores[i])) { idx = i; break; }
-    }
-    if (idx >= 0) {
-      const anio = d.anios[idx];
-      const valor = Number(d.valores[idx]);
-      const meta = d.meta ? d.meta[idx] : null;
-      items.push({ lbl: "Demanda financiera", val: fmt(valor, 0), sub: `Año ${anio}` });
-      if (meta != null && !isNaN(meta) && Number(meta) > 0) {
-        const cumple = valor / Number(meta);
-        items.push({
-          lbl: "Cumplimiento demanda", val: pct(cumple), sub: "Financiera / meta",
-          estado: cumple >= 1 ? "ok" : "warn"
-        });
-      }
-    }
-  }
-  const ops = kpisOperacionesDemanda(d);
-  if (ops) items.push(ops);
-  const r = h.recaudo || { anios: [], real: [], proyeccion: [] };
-  if ((r.anios || []).length) {
-    let idx = -1;
-    for (let i = r.anios.length - 1; i >= 0; i--) {
-      if (r.real && r.real[i] != null && !isNaN(r.real[i])) { idx = i; break; }
-    }
-    if (idx >= 0) {
-      items.push({
-        lbl: "Recaudo real", val: fmtVal(r.real[idx], "millones"),
-        sub: `Millones COP · ${r.anios[idx]}`
-      });
-    }
-  }
-  return items;
-}
-
-function kpisOperacionesDemanda(d) {
-  const anios = (d && d.anios) || [];
-  const ops = (d && d.operaciones) || [];
-  for (let i = Math.min(anios.length, ops.length) - 1; i >= 0; i--) {
-    if (ops[i] != null && !isNaN(ops[i])) {
-      return { lbl: "Demanda operaciones", val: fmt(ops[i], 0), sub: `Año ${anios[i]}` };
-    }
-  }
-  return null;
-}
-
-function renderDemandaFinanciera() {
-  const grid = document.getElementById("graficas-usos-financiero");
-  if (!grid) return;
-  grid.innerHTML = "";
-  const h = DATOS.generales || {};
-  const d = h.demanda || { anios: [], valores: [], operaciones: [], meta: [] };
-  const x = (d.anios || []).map(String);
-  const seriesDemanda = [{ nombre: "Demanda financiera", color: P.blue, valores: d.valores || [] }];
-  if ((d.operaciones || []).some(v => v != null)) {
-    seriesDemanda.push({ nombre: "Demanda operaciones", color: P.orange, valores: d.operaciones });
-  }
-  if ((d.meta || []).some(v => v != null)) {
-    seriesDemanda.push({ nombre: "Meta demanda", rol: "meta", valores: d.meta });
-  }
-  const cfgDemanda = {
-    x, series: seriesDemanda, formato: "entero", alto: 250,
-    aria: "Demanda financiera versus operaciones y meta por año"
-  };
-  crearTarjeta(grid, {
-    id: "usos-demanda",
-    titulo: "Demanda financiera vs. operaciones y meta",
-    subtitulo: "Viajes reportados por año; la meta se muestra como línea punteada.",
-    principal: { tipo: "barras", cfg: cfgDemanda },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgDemanda, series: seriesDemanda.map(s => ({ ...s })) }
-    }
-  });
-  const r = h.recaudo || { anios: [], real: [], proyeccion: [] };
-  const xr = (r.anios || []).map(String);
-  const sr = [
-    { nombre: "Recaudo real", color: P.blue, valores: r.real || [] },
-    { nombre: "Recaudo proyectado", color: P.orange, valores: r.proyeccion || [] }
-  ];
-  const cfgRec = {
-    x: xr, series: sr, formato: "millones", alto: 250,
-    aria: "Recaudo real versus proyectado por año"
-  };
-  crearTarjeta(grid, {
-    id: "usos-recaudo",
-    titulo: "Recaudo real vs. proyectado",
-    subtitulo: "Millones de COP por año.",
-    principal: { tipo: "barras", cfg: cfgRec },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgRec, series: sr.map(s => ({ ...s })) }
-    }
-  });
-}
-
-function renderUsos() {
-  const year = ESTADO.anio;
-  const d = year ? DATOS.usos[year] : null;
-  const chip = document.getElementById("anio-usos");
-  if (chip) chip.textContent = year ? `Año ${year}` : "Sin datos";
-  const kpisHost = document.getElementById("kpis-usos");
-  const financieros = kpisDemandaFinanciera();
-  if (!d || !d.disponible) {
-    pintarVacios(
-      ["chart-usos-mensual", "chart-usos-dia", "chart-usos-hora", "rank-usos-estaciones"],
-      "Sin datos de usos operativos para el año seleccionado."
-    );
-    if (financieros.length) renderKpis(kpisHost, financieros);
-    else vacio(kpisHost, "Sin datos de demanda y usos para el año seleccionado.");
-    renderDemandaFinanciera();
-    return;
-  }
-  renderKpis(kpisHost, [
-    { lbl: "Usos totales", val: fmt(d.kpis.total, 0), sub: `${fmt(d.kpis.dias)} días con dato` },
-    { lbl: "Usos pagos", val: fmt(d.kpis.pago, 0), sub: "Σ uso_pago" },
-    { lbl: "Integración", val: fmt(d.kpis.integracion, 0), sub: "Σ integracion" },
-    { lbl: "Promedio diario", val: fmt(d.kpis.promedio_diario, 0), sub: "usos por día" },
-    { lbl: "Estaciones", val: fmt(d.kpis.estaciones, 0), sub: "con registros" }
-  ].concat(financieros));
-  const cfgUsosMes = {
-    x: MESES,
-    series: [
-      { nombre: "Pago", color: P.blue, valores: d.mensual.map(m => m.dias ? m.pago : null) },
-      { nombre: "Integración", color: P.orange, valores: d.mensual.map(m => m.dias ? m.integracion : null) }
-    ],
-    apiladas: true, formato: "entero", alto: 260, aria: "Usos pagos e integración por mes"
-  };
-  crearTarjetaExistente("chart-usos-mensual", {
-    id: "usos-mensual",
-    titulo: "Pago vs. integración por mes",
-    subtitulo: "Barras apiladas de usos pagos e integrados.",
-    principal: { tipo: "barras", cfg: cfgUsosMes },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgUsosMes, series: cfgUsosMes.series.map(s => ({ ...s })), aria: "Usos pagos e integración por mes en líneas" }
-    }
-  });
-  const cfgUsosDia = {
-    x: d.dia_tipo.map(x => x.tipo.toUpperCase()),
-    series: [{ nombre: "Promedio diario", color: P.blue, valores: d.dia_tipo.map(x => x.promedio) }],
-    formato: "entero", alto: 240, aria: "Usos promedio diario por día tipo",
-    detalles: d.dia_tipo.map(x => `Total: ${fmt(x.total)} · ${fmt(x.dias)} días`)
-  };
-  crearTarjetaExistente("chart-usos-dia", {
-    id: "usos-dia",
-    titulo: "Comportamiento por día tipo",
-    subtitulo: "Promedio diario de usos en HAB, SAB y FES.",
-    principal: { tipo: "barras", cfg: cfgUsosDia },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgUsosDia, series: cfgUsosDia.series.map(s => ({ ...s })), aria: "Usos promedio diario por día tipo en líneas" }
-    }
-  });
-  crearTarjetaExistente("chart-usos-hora", {
-    id: "usos-hora",
-    titulo: "Perfil horario (0–23)",
-    subtitulo: "Total de usos por hora del día.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: d.horas.map(h => String(h.hora).padStart(2, "0")),
-        series: [{ nombre: "Usos totales", color: P.blue, valores: d.horas.map(h => h.total) }],
-        formato: "entero", alto: 250, aria: "Perfil horario de usos de 0 a 23 horas"
-      }
-    }
-  });
-  renderRanking(document.getElementById("rank-usos-estaciones"),
-    d.estaciones.map(e => ({ label: e.nombre, value: e.total, sub: `${fmt(e.pago)} pagos · ${fmt(e.integracion)} integración` })),
-    { formato: "entero", color: P.blue, vacio: "Sin estaciones con usos." });
-  renderDemandaFinanciera();
-}
-
-function renderKm() {
-  const year = ESTADO.anio;
-  const d = year ? DATOS.km[year] : null;
-  const chip = document.getElementById("anio-km");
-  if (chip) chip.textContent = year ? `Año ${year}` : "Sin datos";
-  if (!d || !d.disponible) {
-    pintarVacios(["kpis-km", "chart-km-mensual", "chart-km-hora", "tabla-km-concesionario"], "Sin datos de kilómetros para el año seleccionado.");
-    return;
-  }
-  renderKpis(document.getElementById("kpis-km"), [
-    { lbl: "Km programados", val: fmt(d.kpis.programado, 0), sub: "A_CUMPLIR" },
-    { lbl: "Km ejecutados", val: fmt(d.kpis.ejecutado, 0), sub: "EJECUTADO_REAL" },
-    { lbl: "IC", val: pct(d.kpis.ic), sub: "Ejecutado / programado", estado: d.kpis.ic >= 1 ? "ok" : "warn" },
-    { lbl: "Adicionales", val: fmt(d.kpis.adicionales, 0), sub: "km ADICIONALES" },
-    { lbl: "Cancelados", val: fmt(d.kpis.cancelados, 0), sub: "km CANCELADOS" }
-  ]);
-  const cfgKmMes = {
-    x: MESES,
-    series: [
-      { nombre: "Programado", color: P.orange, valores: d.mensual.map(m => m.dias ? m.programado : null) },
-      { nombre: "Ejecutado", color: P.blue, valores: d.mensual.map(m => m.dias ? m.ejecutado : null) }
-    ],
-    formato: "entero", alto: 260, aria: "Kilómetros programados y ejecutados por mes"
-  };
-  crearTarjetaExistente("chart-km-mensual", {
-    id: "km-mensual",
-    titulo: "Programado vs. ejecutado por mes",
-    subtitulo: "A_CUMPLIR frente a EJECUTADO_REAL.",
-    principal: { tipo: "barras", cfg: cfgKmMes },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgKmMes, series: cfgKmMes.series.map(s => ({ ...s })), aria: "Kilómetros programados y ejecutados por mes en líneas" }
-    }
-  });
-  const hostTabla = document.getElementById("tabla-km-concesionario");
-  hostTabla.innerHTML = "";
-  const tipologias = d.tipologias || [];
-  if (!d.concesionarios || !d.concesionarios.length) {
-    vacio(hostTabla, "Sin datos por concesionario.");
-  } else {
-    const table = document.createElement("table");
-    table.className = "matriz-ic";
-    const thead = document.createElement("thead");
-    const hr = document.createElement("tr");
-    const th0 = document.createElement("th"); th0.scope = "col"; th0.textContent = "Concesionario"; hr.appendChild(th0);
-    tipologias.forEach(tip => { const th = document.createElement("th"); th.scope = "col"; th.textContent = tip; hr.appendChild(th); });
-    const thT = document.createElement("th"); thT.scope = "col"; thT.textContent = "Total"; hr.appendChild(thT);
-    thead.appendChild(hr); table.appendChild(thead);
-    const tbody = document.createElement("tbody");
-    const acum = Object.fromEntries(tipologias.map(tip => [tip, { p: 0, e: 0 }]));
-    const totalAcum = { p: 0, e: 0 };
-    d.concesionarios.forEach(c => {
-      const tr = document.createElement("tr");
-      const tdN = document.createElement("td"); tdN.textContent = c.nombre; tr.appendChild(tdN);
-      tipologias.forEach(tip => {
-        const cell = document.createElement("td"); cell.className = "num";
-        const v = (c.por_tipologia || {})[tip];
-        if (!v) { cell.textContent = "—"; cell.className += " ic-nodata"; }
-        else {
-          cell.textContent = pct(v.ic);
-          cell.className += v.ic >= 1 ? " ic-ok" : " ic-fail";
-          cell.title = `Programado: ${fmt(v.programado)} · Ejecutado: ${fmt(v.ejecutado)}`;
-          acum[tip].p += v.programado; acum[tip].e += v.ejecutado;
-        }
-        tr.appendChild(cell);
-      });
-      const tdT = document.createElement("td"); tdT.className = "num " + (c.total.ic >= 1 ? "ic-ok" : "ic-fail");
-      tdT.textContent = pct(c.total.ic);
-      tdT.title = `Programado: ${fmt(c.total.programado)} · Ejecutado: ${fmt(c.total.ejecutado)}`;
-      totalAcum.p += c.total.programado; totalAcum.e += c.total.ejecutado;
-      tr.appendChild(tdT);
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    const tfoot = document.createElement("tfoot");
-    const trF = document.createElement("tr");
-    const tdF0 = document.createElement("td"); tdF0.textContent = "Total sistema"; trF.appendChild(tdF0);
-    tipologias.forEach(tip => {
-      const td = document.createElement("td"); td.className = "num";
-      const v = acum[tip];
-      if (!v.p) { td.textContent = "—"; } else {
-        const ic = v.e / v.p;
-        td.textContent = pct(ic);
-        td.className += ic >= 1 ? " ic-ok" : " ic-fail";
-        td.title = `Programado: ${fmt(v.p)} · Ejecutado: ${fmt(v.e)}`;
-      }
-      trF.appendChild(td);
-    });
-    const tdFT = document.createElement("td"); tdFT.className = "num";
-    tdFT.textContent = pct(totalAcum.e / (totalAcum.p || 1));
-    trF.appendChild(tdFT);
-    tfoot.appendChild(trF); table.appendChild(tfoot);
-    hostTabla.appendChild(table);
-  }
-  crearTarjetaExistente("chart-km-hora", {
-    id: "km-hora",
-    titulo: "Curva horaria (0–30)",
-    subtitulo: "Kilómetros programados y ejecutados por hora operativa.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: d.horas.map(h => String(h.hora)),
-        series: [
-          { nombre: "Programado", color: P.orange, valores: d.horas.map(h => h.programado) },
-          { nombre: "Ejecutado", color: P.blue, valores: d.horas.map(h => h.ejecutado) }
-        ],
-        formato: "entero", alto: 260, aria: "Curva horaria de kilómetros de 0 a 30"
-      }
-    }
-  });
-}
-
-function renderPuntualidad() {
-  const year = ESTADO.anio;
-  const d = year ? DATOS.puntualidad[year] : null;
-  const chip = document.getElementById("anio-puntualidad");
-  if (chip) chip.textContent = year ? `Año ${year}` : "Sin datos";
-  if (!d || !d.disponible) {
-    pintarVacios(["kpis-puntualidad", "chart-ip-mensual", "rank-ip-contratistas", "rank-ip-vehiculos", "rank-ip-rutas"], "Sin datos de puntualidad para el año seleccionado.");
-    return;
-  }
-  renderKpis(document.getElementById("kpis-puntualidad"), [
-    { lbl: "IP real", val: pct(d.kpis.ip), sub: "Puntual / evaluados" },
-    { lbl: "Viajes evaluados", val: fmt(d.kpis.evaluados, 0), sub: "Puntual + No Puntual" },
-    { lbl: "Puntuales", val: fmt(d.kpis.puntual, 0), sub: "evaluacion = Puntual" },
-    { lbl: "No puntuales", val: fmt(d.kpis.no_puntual, 0), sub: "evaluacion = No Puntual" },
-    { lbl: "No evaluados", val: fmt(d.kpis.no_evaluado, 0), sub: "excluidos del denominador" }
-  ]);
-  const series = [{ nombre: "IP real", color: P.blue, valores: d.mensual.map(m => m.ip) }];
-  if (d.meta_ip != null) {
-    series.push({
-      nombre: "Meta",
-      rol: "meta",
-      valores: d.mensual.map(m => m.evaluados ? d.meta_ip : null)
-    });
-  }
-  crearTarjetaExistente("chart-ip-mensual", {
-    id: "ip-mensual",
-    titulo: "IP real mensual",
-    subtitulo: "Puntual / evaluados por mes frente a la referencia anual.",
-    principal: {
-      tipo: "linea",
-      cfg: { x: MESES, series, formato: "porcentaje", alto: 260, aria: "IP real mensual versus meta" }
-    }
-  });
-  renderRanking(document.getElementById("rank-ip-contratistas"),
-    d.contratistas.map(x => ({ label: x.nombre, value: x.ip, sub: `${fmt(x.evaluados)} viajes evaluados` })),
-    { formato: "porcentaje", color: P.blue, vacio: "Sin datos por contratista." });
-  renderRanking(document.getElementById("rank-ip-vehiculos"),
-    d.tipos_vehiculo.map(x => ({ label: x.nombre, value: x.ip, sub: `${fmt(x.evaluados)} viajes evaluados` })),
-    { formato: "porcentaje", color: P.green, vacio: "Sin datos por tipo de vehículo." });
-  const subRutas = document.getElementById("sub-ip-rutas");
-  if (subRutas) {
-    subRutas.textContent = d.umbral_rutas
-      ? `Rutas con al menos ${fmt(d.umbral_rutas)} viajes evaluados, ordenadas por IP.`
-      : "Rutas ordenadas por IP y viajes evaluados.";
-  }
-  renderRanking(document.getElementById("rank-ip-rutas"),
-    d.ranking_rutas.map(x => ({ label: x.ruta, value: x.ip, sub: `${fmt(x.evaluados)} viajes evaluados` })),
-    { formato: "porcentaje", color: P.orange, vacio: "Sin rutas con viajes evaluados." });
-}
-
-const GRAFICAS = {};
-let modalFoco = null;
-
-function dibujarSpec(host, spec, alto) {
-  const cfg = { ...(spec.cfg || {}), alto: alto || (spec.cfg && spec.cfg.alto) || 240, tabla: false };
-  if (spec.tipo === "barras") graficoBarras(host, cfg);
-  else graficoLineas(host, cfg);
-}
-
-function specActiva(g) {
-  return g.alternoActivo && g.alterno ? g.alterno : g.principal;
-}
-
-function redibujarGrafica(id) {
-  const g = GRAFICAS[id];
-  if (!g) return;
-  dibujarSpec(g.host, specActiva(g));
-}
-
-function poblarAcciones(actions, opts) {
-  const addAction = (texto, title, fn) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "chart-action";
-    button.textContent = texto;
-    button.title = title || texto;
-    button.addEventListener("click", fn);
-    actions.appendChild(button);
-    return button;
-  };
-  addAction("Ver datos", "Ver la tabla de datos", () => abrirDatos(opts.id));
-  let botonAlterno = null;
-  if (opts.alterno) {
-    const textoPrincipal = opts.principal.tipo === "barras" ? "Ver como línea" : "Ver como barras";
-    botonAlterno = addAction(textoPrincipal, "Alternar vista de barras y líneas", () => {
-      const g = GRAFICAS[opts.id];
-      if (!g) return;
-      g.alternoActivo = !g.alternoActivo;
-      botonAlterno.textContent = g.alternoActivo
-        ? (g.principal.tipo === "barras" ? "Ver como barras" : "Ver como línea")
-        : textoPrincipal;
-      botonAlterno.classList.toggle("activo", g.alternoActivo);
-      redibujarGrafica(opts.id);
-    });
-  }
-  addAction("Ampliar", "Ampliar la gráfica", () => ampliarGrafica(opts.id));
-  if (opts.profundidad) {
-    addAction("Profundizar", "Abrir la profundización", () => mostrarPanel(opts.profundidad));
-  }
-  return botonAlterno;
-}
-
-function crearTarjeta(grid, opts) {
-  const card = document.createElement("article");
-  card.className = "card mini-card";
-  card.id = "card-" + opts.id;
-  const head = document.createElement("div");
-  head.className = "chart-head";
-  const titleWrap = document.createElement("div");
-  const h3 = document.createElement("h3"); h3.textContent = opts.titulo;
-  const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = opts.subtitulo || "";
-  titleWrap.append(h3, sub);
-  const actions = document.createElement("div");
-  actions.className = "chart-actions no-print";
-  const botonAlterno = poblarAcciones(actions, opts);
-  head.append(titleWrap, actions);
-  const host = document.createElement("div");
-  host.className = "chart";
-  card.append(head, host);
-  grid.appendChild(card);
-  GRAFICAS[opts.id] = {
-    id: opts.id, titulo: opts.titulo, subtitulo: opts.subtitulo || "",
-    principal: opts.principal, alterno: opts.alterno || null,
-    alternoActivo: false, host, profundidad: opts.profundidad || null,
-    botonAlterno
-  };
-  redibujarGrafica(opts.id);
-}
-
-function crearTarjetaExistente(hostId, opts) {
-  const host = document.getElementById(hostId);
-  if (!host) return;
-  const card = host.closest(".card");
-  const head = card ? card.querySelector(".card-head") : null;
-  let botonAlterno = null;
-  if (head) {
-    const previas = head.querySelector(".chart-actions");
-    if (previas) previas.remove();
-    const actions = document.createElement("div");
-    actions.className = "chart-actions no-print";
-    botonAlterno = poblarAcciones(actions, opts);
-    head.appendChild(actions);
-    card.classList.add("mini-card");
-  }
-  GRAFICAS[opts.id] = {
-    id: opts.id, titulo: opts.titulo, subtitulo: opts.subtitulo || "",
-    principal: opts.principal, alterno: opts.alterno || null,
-    alternoActivo: false, host, profundidad: opts.profundidad || null,
-    botonAlterno
-  };
-  redibujarGrafica(opts.id);
-}
-
-function abrirModal(titulo, subtitulo, contenido) {
-  const modal = document.getElementById("modal");
-  if (!modal) return;
-  modalFoco = document.activeElement;
-  document.getElementById("modal-titulo").textContent = titulo;
-  document.getElementById("modal-sub").textContent = subtitulo || "";
-  const body = document.getElementById("modal-body");
-  body.innerHTML = "";
-  if (contenido) body.appendChild(contenido);
-  modal.hidden = false;
-  const cerrar = document.getElementById("modal-cerrar");
-  if (cerrar) cerrar.focus();
-}
-
-function cerrarModal() {
-  const modal = document.getElementById("modal");
-  if (!modal || modal.hidden) return;
-  modal.hidden = true;
-  const body = document.getElementById("modal-body");
-  if (body) body.innerHTML = "";
-  if (modalFoco && typeof modalFoco.focus === "function") {
-    try { modalFoco.focus(); } catch (e) { /* sin foco */ }
-  }
-  modalFoco = null;
-}
-
-function abrirDatos(id) {
-  const g = GRAFICAS[id];
-  if (!g) return;
-  const spec = specActiva(g);
-  const cfg = spec.cfg || {};
-  const x = cfg.x || [];
-  const series = cfg.series || [];
-  const hayDatos = x.length && series.some(s => (s.valores || []).some(v => v != null && !isNaN(v)));
-  let contenido;
-  if (!hayDatos) {
-    contenido = document.createElement("div");
-    contenido.className = "vacio";
-    contenido.textContent = "Sin datos disponibles para este periodo.";
-  } else {
-    contenido = tablaPlana(x, series, cfg.formato || "entero");
-  }
-  abrirModal("Datos · " + g.titulo, g.subtitulo, contenido);
-}
-
-function ampliarGrafica(id) {
-  const g = GRAFICAS[id];
-  if (!g) return;
-  const host = document.createElement("div");
-  host.className = "chart";
-  abrirModal(g.titulo, g.subtitulo + " · vista ampliada", host);
-  dibujarSpec(host, specActiva(g), 430);
-}
-
-function ultimoPar(etiquetas, valores) {
-  const ets = etiquetas || [];
-  const vals = valores || [];
-  for (let i = Math.min(ets.length, vals.length) - 1; i >= 0; i--) {
-    if (vals[i] != null && !isNaN(vals[i])) {
-      return { etiqueta: ets[i], valor: Number(vals[i]), indice: i };
-    }
-  }
-  return null;
-}
-
-function renderGenerales() {
-  const h = DATOS.generales || {};
-  const grid = document.getElementById("generales-grid");
-  grid.innerHTML = "";
-
-  const dDem = h.demanda || { anios: [], valores: [], operaciones: [], meta: [] };
-  const xDem = (dDem.anios || []).map(String);
-  const sDem = [{ nombre: "Demanda financiera", color: P.blue, valores: dDem.valores || [] }];
-  if ((dDem.operaciones || []).some(v => v != null)) sDem.push({ nombre: "Operaciones", color: P.orange, valores: dDem.operaciones });
-  if ((dDem.meta || []).some(v => v != null)) sDem.push({ nombre: "Meta", rol: "meta", valores: dDem.meta });
-  crearTarjeta(grid, {
-    id: "gen-demanda",
-    titulo: "1 · Demanda reportada financiero",
-    subtitulo: "Viajes financieros por año frente a operaciones y la meta anual.",
-    principal: {
-      tipo: "linea",
-      cfg: { x: xDem, series: sDem, formato: "entero", alto: 240, aria: "Demanda reportada financiero versus meta por año" }
-    },
-    profundidad: "usos"
-  });
-
-  const dSat = h.satisfaccion || { etiquetas: [], valores: [] };
-  crearTarjeta(grid, {
-    id: "gen-satisfaccion",
-    titulo: "2 · Satisfacción de usuarios (%)",
-    subtitulo: "Promedio de usuarios satisfechos MIO (%) por periodo.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: dSat.etiquetas || [],
-        series: [{ nombre: "Satisfacción MIO", color: P.blue, valores: dSat.valores || [] }],
-        formato: "porcentaje", alto: 240, aria: "Satisfacción de usuarios MIO por periodo"
-      }
-    },
-    profundidad: "nsu"
-  });
-
-  const dIng = h.icld || { anios: [] };
-  const xIng = (dIng.anios || []).map(String);
-  const sIng = [
-    { nombre: "Tarifa usuario", color: P.blue, valores: dIng.tarifa || [] },
-    { nombre: "Reducción CAPEX", color: P.green, valores: dIng.capex || [] },
-    { nombre: "Fuente FESDE", color: P.orange, valores: dIng.fesde || [] },
-    { nombre: "Libre destinación", color: P.purple, valores: dIng.libre || [] }
-  ];
-  crearTarjeta(grid, {
-    id: "gen-distribucion",
-    titulo: "3 · Distribución de ingresos",
-    subtitulo: "Millones de COP por componente y año (barras apiladas).",
-    principal: {
-      tipo: "barras",
-      cfg: {
-        x: xIng, series: sIng, apiladas: true, formato: "millones", alto: 250,
-        aria: "Distribución de ingresos del ICLD por componente"
-      }
-    },
-    alterno: {
-      tipo: "linea",
-      cfg: {
-        x: xIng, series: sIng.map(s => ({ ...s })), formato: "millones", alto: 250,
-        aria: "Distribución de ingresos del ICLD por componente en líneas"
-      }
-    },
-    profundidad: "ingresos"
-  });
-
-  const dInfra = h.infra || { etiquetas: [], valores: [], meta: [] };
-  const sInfra = [
-    { nombre: "Entregadas", color: P.blue, valores: dInfra.valores || [] },
-    { nombre: "Meta del cuatrienio", color: P.orange, valores: dInfra.meta || [] }
-  ];
-  const cfgInfra = {
-    x: dInfra.etiquetas || [], series: sInfra, formato: "hectareas", alto: 240,
-    aria: "Hectáreas de espacio público por cuatrienio"
-  };
-  crearTarjeta(grid, {
-    id: "gen-infra",
-    titulo: "4 · Hectáreas de espacio público",
-    subtitulo: "Entregadas por cuatrienio frente a la meta del periodo.",
-    principal: { tipo: "barras", cfg: cfgInfra },
-    alterno: {
-      tipo: "linea",
-      cfg: { ...cfgInfra, series: sInfra.map(s => ({ ...s })), aria: "Hectáreas de espacio público por cuatrienio en líneas" }
-    }
-  });
-
-  const pctCard = (id, titulo, subtitulo, bloque, aria, color) => {
-    const d = bloque || { anios: [], valores: [] };
-    crearTarjeta(grid, {
-      id: "gen-" + id,
-      titulo, subtitulo,
-      principal: {
-        tipo: "linea",
-        cfg: {
-          x: (d.anios || []).map(String),
-          series: [{ nombre: titulo, color: color || P.blue, valores: d.valores || [] }],
-          formato: "porcentaje", alto: 230, aria
-        }
-      },
-      profundidad: "ingresos"
-    });
-  };
-  pctCard("ttu", "5 · % TTU", "Participación de la tarifa al usuario en el ICLD.", (h.porcentajes || {}).ttu, "% TTU por año", P.blue);
-  pctCard("icld", "6 · % ICLD", "Participación del ICLD en el total.", (h.porcentajes || {}).icld, "% ICLD por año", P.orange);
-  pctCard("fesde", "7 · % Fuente FESDE", "Participación de la Fuente FESDE.", (h.porcentajes || {}).fesde, "% Fuente FESDE por año", P.green);
-
-  const dTasa = h.tasa_hurtos || { anios: [], valores: [], hurtos: [] };
-  crearTarjeta(grid, {
-    id: "gen-hurtos",
-    titulo: "8 · Tasa de hurtos por millón",
-    subtitulo: "Hurtos por cada millón de usuarios.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: (dTasa.anios || []).map(String),
-        series: [{ nombre: "Tasa por millón", color: P.orange, valores: dTasa.valores || [] }],
-        formato: "tasa", alto: 230, aria: "Tasa de hurtos por millón de usuarios"
-      }
-    }
-  });
-
-  const dIc = h.icip || { anios: [], ic: [], ip: [] };
-  crearTarjeta(grid, {
-    id: "gen-ic",
-    titulo: "9 · % IC (histórico + 2026)",
-    subtitulo: "Cumplimiento de km: hechos operativos y relleno histórico de metas.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: (dIc.anios || []).map(String),
-        series: [{ nombre: "% IC", color: P.blue, valores: dIc.ic || [] }],
-        formato: "porcentaje", alto: 230, aria: "Índice de cumplimiento de kilómetros por año"
-      }
-    },
-    profundidad: "km"
-  });
-
-  crearTarjeta(grid, {
-    id: "gen-ip",
-    titulo: "10 · % IP (histórico + 2026)",
-    subtitulo: "Puntualidad: hechos operativos y relleno histórico de metas.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: (dIc.anios || []).map(String),
-        series: [{ nombre: "% IP", color: P.green, valores: dIc.ip || [] }],
-        formato: "porcentaje", alto: 230, aria: "Índice de puntualidad por año"
-      }
-    },
-    profundidad: "puntualidad"
-  });
-}
-
-function renderNSU() {
-  const h = DATOS.generales || {};
-  const kpisHost = document.getElementById("kpis-nsu");
-  const nsu = h.nsu || { etiquetas: [], valores: [], meta: [] };
-  const sat = h.satisfaccion || { etiquetas: [], valores: [] };
-  const mc = h.satisfaccion_mio_cable || { etiquetas: [], mio: [], cable: [] };
-  const comp = h.satisfaccion_comparativo || { etiquetas: [], mio: [], cable: [] };
-  const ultimoNsu = ultimoPar(nsu.etiquetas, nsu.valores);
-  const ultimoMeta = ultimoPar(nsu.etiquetas, nsu.meta);
-  const ultimoMio = ultimoPar(sat.etiquetas, sat.valores);
-  const ultimoCable = ultimoPar(mc.etiquetas, mc.cable);
-  const items = [];
-  if (ultimoNsu) {
-    items.push({
-      lbl: "NSU MIO", val: pct(ultimoNsu.valor), sub: `Periodo ${ultimoNsu.etiqueta}`,
-      estado: ultimoMeta && ultimoMeta.indice === ultimoNsu.indice
-        ? (ultimoNsu.valor >= ultimoMeta.valor ? "ok" : "warn") : ""
-    });
-  }
-  if (ultimoMeta) items.push({ lbl: "Meta NSU", val: pct(ultimoMeta.valor), sub: `Periodo ${ultimoMeta.etiqueta}` });
-  if (ultimoMio) items.push({ lbl: "Satisfacción MIO", val: pct(ultimoMio.valor), sub: `Periodo ${ultimoMio.etiqueta}` });
-  if (ultimoCable) items.push({ lbl: "Satisfacción Cable", val: pct(ultimoCable.valor), sub: `Año ${ultimoCable.etiqueta}` });
-  if (items.length) renderKpis(kpisHost, items);
-  else vacio(kpisHost, "Sin datos de satisfacción y NSU.");
-
-  const grid = document.getElementById("graficas-nsu");
-  grid.innerHTML = "";
-  const sMc = [
-    { nombre: "Satisfacción MIO", color: P.blue, valores: mc.mio || [] },
-    { nombre: "Satisfacción Cable", color: P.green, valores: mc.cable || [] }
-  ];
-  crearTarjeta(grid, {
-    id: "nsu-mio-cable",
-    titulo: "Satisfacción usuario MIO y Metrocable",
-    subtitulo: "Promedio anual por sistema (%).",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: mc.etiquetas || [], series: sMc, formato: "porcentaje", alto: 250,
-        aria: "Satisfacción usuario MIO y Metrocable por año"
-      }
-    }
-  });
-
-  const sNsu = [
-    { nombre: "NSU MIO", color: P.blue, valores: nsu.valores || [] },
-    { nombre: "Meta NSU", rol: "meta", valores: nsu.meta || [] }
-  ];
-  const cfgNsu = {
-    x: nsu.etiquetas || [], series: sNsu, formato: "porcentaje", alto: 250,
-    aria: "NSU MIO por periodo frente a la meta"
-  };
-  crearTarjeta(grid, {
-    id: "nsu-nivel",
-    titulo: "% NSU MIO vs. meta",
-    subtitulo: "NSU MIO por periodo y meta anual (%); la meta se muestra como línea punteada.",
-    principal: { tipo: "barras", cfg: cfgNsu },
-    alterno: { tipo: "linea", cfg: { ...cfgNsu, series: sNsu.map(s => ({ ...s })) } }
-  });
-
-  const sComp = [
-    { nombre: "MIO", color: P.blue, valores: comp.mio || [] },
-    { nombre: "Cable", color: P.green, valores: comp.cable || [] }
-  ];
-  const cfgComp = {
-    x: comp.etiquetas || [], series: sComp, formato: "porcentaje", alto: 250,
-    aria: "Satisfacción de usuarios MIO y Cable por periodo"
-  };
-  crearTarjeta(grid, {
-    id: "nsu-comparativo",
-    titulo: "Satisfacción de usuarios (%)",
-    subtitulo: "MIO frente a Metrocable por periodo.",
-    principal: { tipo: "barras", cfg: cfgComp },
-    alterno: { tipo: "linea", cfg: { ...cfgComp, series: sComp.map(s => ({ ...s })) } }
-  });
-}
-
-function renderIngresos() {
-  const h = DATOS.generales || {};
-  const icld = h.icld || { anios: [], tarifa: [], capex: [], fesde: [], libre: [], total: [] };
-  const pcts = h.porcentajes || {
-    ttu: { anios: [], valores: [] },
-    icld: { anios: [], valores: [] },
-    fesde: { anios: [], valores: [] }
-  };
-  const kpisHost = document.getElementById("kpis-ingresos");
-  const items = [];
-  const ultimoTotal = ultimoPar((icld.anios || []).map(String), icld.total);
-  if (ultimoTotal) {
-    items.push({ lbl: "Total ICLD", val: fmtVal(ultimoTotal.valor, "millones"), sub: `Millones COP · ${ultimoTotal.etiqueta}` });
-  }
-  const pctDefs = [
-    { lbl: "% TTU", bloque: pcts.ttu },
-    { lbl: "% ICLD", bloque: pcts.icld },
-    { lbl: "% Fuente FESDE", bloque: pcts.fesde }
-  ];
-  pctDefs.forEach(def => {
-    const b = def.bloque || { anios: [], valores: [] };
-    const u = ultimoPar((b.anios || []).map(String), b.valores);
-    if (u) items.push({ lbl: def.lbl, val: pct(u.valor), sub: `Año ${u.etiqueta}` });
-  });
-  if (items.length) renderKpis(kpisHost, items);
-  else vacio(kpisHost, "Sin datos de ingresos e ICLD.");
-
-  const grid = document.getElementById("graficas-ingresos");
-  grid.innerHTML = "";
-  const xI = (icld.anios || []).map(String);
-  const sDist = [
-    { nombre: "Tarifa usuario", color: P.blue, valores: icld.tarifa || [] },
-    { nombre: "Reducción CAPEX", color: P.green, valores: icld.capex || [] },
-    { nombre: "Fuente FESDE", color: P.orange, valores: icld.fesde || [] },
-    { nombre: "Libre destinación", color: P.purple, valores: icld.libre || [] }
-  ];
-  crearTarjeta(grid, {
-    id: "ing-distribucion",
-    titulo: "Distribución de ingresos ICLD",
-    subtitulo: "Millones de COP por componente y año (barras apiladas).",
-    principal: {
-      tipo: "barras",
-      cfg: {
-        x: xI, series: sDist, apiladas: true, formato: "millones", alto: 250,
-        aria: "Distribución de ingresos del ICLD por componente"
-      }
-    },
-    alterno: {
-      tipo: "linea",
-      cfg: {
-        x: xI, series: sDist.map(s => ({ ...s })), formato: "millones", alto: 250,
-        aria: "Distribución de ingresos del ICLD por componente en líneas"
-      }
-    }
-  });
-
-  const aniosPct = Array.from(new Set([
-    ...((pcts.ttu || {}).anios || []),
-    ...((pcts.icld || {}).anios || []),
-    ...((pcts.fesde || {}).anios || [])
-  ])).sort((a, b) => a - b);
-  const mapaBloque = b => {
-    const m = {};
-    ((b || {}).anios || []).forEach((a, i) => { m[a] = ((b || {}).valores || [])[i]; });
-    return m;
-  };
-  const mTtu = mapaBloque(pcts.ttu), mIcld = mapaBloque(pcts.icld), mFesde = mapaBloque(pcts.fesde);
-  const sPct = [
-    { nombre: "% TTU", color: P.blue, valores: aniosPct.map(a => mTtu[a] != null ? mTtu[a] : null) },
-    { nombre: "% ICLD", color: P.orange, valores: aniosPct.map(a => mIcld[a] != null ? mIcld[a] : null) },
-    { nombre: "% Fuente FESDE", color: P.green, valores: aniosPct.map(a => mFesde[a] != null ? mFesde[a] : null) }
-  ];
-  crearTarjeta(grid, {
-    id: "ing-porcentajes",
-    titulo: "Participación porcentual del ICLD",
-    subtitulo: "% TTU, % ICLD y % Fuente FESDE por año.",
-    principal: {
-      tipo: "linea",
-      cfg: {
-        x: aniosPct.map(String), series: sPct, formato: "porcentaje", alto: 250,
-        aria: "Participación porcentual del ICLD por año"
-      }
-    }
-  });
-
-  const sTotal = [{ nombre: "Total ICLD", color: P.blue, valores: icld.total || [] }];
-  const cfgTotal = {
-    x: xI, series: sTotal, formato: "millones", alto: 240,
-    aria: "Total ICLD por año"
-  };
-  crearTarjeta(grid, {
-    id: "ing-total",
-    titulo: "Total ICLD por año",
-    subtitulo: "Millones de COP.",
-    principal: { tipo: "barras", cfg: cfgTotal },
-    alterno: { tipo: "linea", cfg: { ...cfgTotal, series: sTotal.map(s => ({ ...s })) } }
-  });
-}
-
-function invalidar() {
-  ESTADO.render = {};
-}
-
-function renderActiva() {
-  const tab = ESTADO.activa;
-  if (ESTADO.render[tab]) return;
-  ESTADO.render[tab] = true;
-  P = paleta();
-  if (tab === "bateria") renderBateria();
-  else if (tab === "usos") renderUsos();
-  else if (tab === "km") renderKm();
-  else if (tab === "puntualidad") renderPuntualidad();
-  else if (tab === "nsu") renderNSU();
-  else if (tab === "ingresos") renderIngresos();
-}
-
-function mostrarPanel(nombre) {
-  if (!document.getElementById("panel-" + nombre)) return;
-  cerrarModal();
-  ESTADO.activa = nombre;
-  document.querySelectorAll(".panel").forEach(panel => {
-    const activo = panel.id === "panel-" + nombre;
-    panel.hidden = !activo;
-    panel.classList.toggle("activa", activo);
-  });
-  renderActiva();
-  window.scrollTo({ top: 0, behavior: "auto" });
-}
-
-function aplicarTemaInicial() {
-  const boton = document.getElementById("btn-tema");
-  let guardado = null;
-  try { guardado = localStorage.getItem("tablero-tema"); } catch (e) { /* sin almacenamiento */ }
-  if (guardado === "light" || guardado === "dark") {
-    document.documentElement.dataset.theme = guardado;
-  }
-  if (boton) {
-    boton.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "light"));
-  }
-}
-
-function inicializarEventos() {
-  document.querySelectorAll("[data-volver]").forEach(boton => {
-    boton.addEventListener("click", () => mostrarPanel("bateria"));
-  });
-
-  const modal = document.getElementById("modal");
-  const cerrar = document.getElementById("modal-cerrar");
-  if (cerrar) cerrar.addEventListener("click", cerrarModal);
-  if (modal) {
-    modal.addEventListener("click", e => {
-      if (e.target === modal) cerrarModal();
-    });
-  }
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") cerrarModal();
-  });
-
-  const tema = document.getElementById("btn-tema");
-  if (tema) {
-    tema.addEventListener("click", () => {
-      cerrarModal();
-      const raiz = document.documentElement;
-      raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
-      tema.setAttribute("aria-pressed", String(raiz.dataset.theme === "light"));
-      try { localStorage.setItem("tablero-tema", raiz.dataset.theme); } catch (e) { /* ignorar */ }
-      invalidar();
-      renderActiva();
-    });
-  }
-
-  const fichasBtn = document.getElementById("btn-fichas");
-  const fichasPanel = document.getElementById("fichas-panel");
-  if (fichasBtn && fichasPanel) {
-    fichasBtn.addEventListener("click", () => {
-      const abierto = fichasPanel.hidden;
-      fichasPanel.hidden = !abierto;
-      fichasBtn.setAttribute("aria-expanded", String(abierto));
-      fichasBtn.textContent = abierto ? "Ocultar fichas / fórmulas ▴" : "Ver fichas / fórmulas ▾";
-    });
-  }
-
-  const imprimir = document.getElementById("btn-imprimir");
-  if (imprimir) imprimir.addEventListener("click", () => window.print());
-
-  const selectAnio = document.getElementById("sel-anio");
-  if (selectAnio) {
-    const anios = DATOS.anios_disponibles || [];
-    selectAnio.innerHTML = "";
-    if (!anios.length) {
-      const opt = new Option("Sin datos", "");
-      selectAnio.add(opt);
-      selectAnio.disabled = true;
-    } else {
-      anios.forEach(anio => selectAnio.add(new Option(anio, anio)));
-      selectAnio.value = ESTADO.anio;
-    }
-    selectAnio.addEventListener("change", () => {
-      ESTADO.anio = selectAnio.value || null;
-      invalidar();
-      renderActiva();
-    });
-  }
-
-  let temporizador;
-  window.addEventListener("resize", () => {
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => {
-      cerrarModal();
-      invalidar();
-      renderActiva();
-    }, 180);
-  });
-}
-
-renderFichas();
-aplicarTemaInicial();
-inicializarEventos();
-P = paleta();
-mostrarPanel("bateria");
-</script>
 </body>
 </html>

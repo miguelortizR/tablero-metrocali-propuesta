@@ -1,10 +1,17 @@
-# Propuesta de Tablero Ejecutivo — Metrocali
+# Portal de Tableros — Metrocali
 
-Vista estática y autocontenida del tablero ejecutivo construido para la Oficina de Evaluación de Metrocali.
+Portada institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A.
 
-- Hoja principal: Batería y Metas con los 10 indicadores de `Metas_Anuales.pbix`.
-- Profundizaciones: Demanda y usos, NSU, Ingresos e ICLD, Km e IC, Puntualidad e IP.
-- Incluye tema claro/oscuro, acciones por gráfico (`Ver datos`, `Ver como línea/barras`, `Ampliar`, `Profundizar`), modales y tooltips multiserie.
-- Sin dependencias externas: CSS, JavaScript, fuentes y datos están embebidos en un único `index.html`.
+## Contenido
 
-Publicado con GitHub Pages desde `index.html`.
+- `index.html`: portada del portal con accesos a los tableros disponibles y estado de los que están en construcción.
+- `tablero-gerencia.html`: **Tablero Indicadores Gerencia — Metrocali** (batería de metas, demanda y usos, NSU, ingresos e ICLD, km e IC, puntualidad e IP).
+- `README.md`: descripción del portal.
+
+## Tableros enlazados
+
+- Tablero General Metro Cali — El Pulso de la Ciudad.
+- Tablero de Operaciones — Salidas de Operación SITM-MIO.
+- Tablero de demanda — En construcción.
+
+Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos. Publicado con GitHub Pages.
