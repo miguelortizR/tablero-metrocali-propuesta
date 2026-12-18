@@ -2,17 +2,21 @@
 
 Portada y presentación institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., separada del tablero de Gerencia.
 
-## Contenido
+## Estructura multiproyecto
 
-- `index.html`: portada/presentación de **Informes Generales — Oficina de Evaluación** con logo MIO, última actualización, cambio de tema claro/oscuro y accesos a los tableros.
-- `tablero-gerencia.html`: **Indicadores Gerencia** (batería de metas, demanda y usos, NSU, ingresos e ICLD, km e IC, puntualidad e IP).
-- `README.md`: descripción del portal.
+```text
+index.html                                  # portada institucional
+proyectos/
+  indicadores-gerencia/
+    index.html                              # tablero Indicadores Gerencia
+  README.md                                 # convenciones de carpetas
+tablero-gerencia.html                       # redirección a la ruta anterior
+```
 
-## Tableros enlazados
+Cada proyecto futuro tendrá su propia carpeta bajo `proyectos/<slug>/index.html`. La portada enlaza a ellos y cada tablero incluye un botón para volver a la portada.
 
-- Indicadores Gerencia.
-- Tablero General Metro Cali — El Pulso de la Ciudad.
-- Tablero de Operaciones — Salidas de Operación SITM-MIO.
-- Tablero de demanda — En construcción.
+## Publicación
 
-Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos. Publicado con GitHub Pages.
+GitHub Pages: https://miguelortizr.github.io/tablero-metrocali-propuesta/
+
+Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos.
