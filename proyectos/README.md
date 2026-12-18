@@ -1,6 +1,6 @@
-# Proyectos del portal
+# Proyectos del catálogo
 
-Cada tablero del portal vive en su propia carpeta independiente:
+Cada tablero del catálogo vive en su propia carpeta independiente:
 
 ```text
 proyectos/
@@ -14,7 +14,7 @@ proyectos/
 Convenciones:
 
 - Cada proyecto usa `proyectos/<slug>/index.html` como entrada.
-- La portada raíz (`../index.html`) es el único punto central de acceso.
-- Cada tablero incluye un botón para volver a la portada.
+- El catálogo raíz (`../index.html`) es el único punto central de acceso.
+- Cada tablero incluye un botón para volver al catálogo.
 - Las fechas de **última actualización** se gestionan de forma independiente por tarjeta.
 - Los proyectos que aún viven en otros repositorios se enlazan por URL hasta que se migren.

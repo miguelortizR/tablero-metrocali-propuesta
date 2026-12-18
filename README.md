@@ -1,11 +1,11 @@
-# Informes Generales — Oficina de Evaluación
+# Catálogo de Tableros — Oficina de Evaluación
 
-Portada y presentación institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., separada del tablero de Gerencia.
+Catálogo y presentación institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., separado del tablero de Gerencia.
 
 ## Estructura multiproyecto
 
 ```text
-index.html                                  # portada institucional
+index.html                                  # catálogo de tableros
 proyectos/
   indicadores-gerencia/
     index.html                              # tablero Indicadores Gerencia
@@ -13,7 +13,7 @@ proyectos/
 tablero-gerencia.html                       # redirección a la ruta anterior
 ```
 
-Cada proyecto futuro tendrá su propia carpeta bajo `proyectos/<slug>/index.html`. La portada enlaza a ellos y cada tablero incluye un botón para volver a la portada.
+Cada proyecto futuro tendrá su propia carpeta bajo `proyectos/<slug>/index.html`. El catálogo centraliza los accesos y cada tablero incluye un botón para volver al catálogo.
 
 ## Publicación
 
