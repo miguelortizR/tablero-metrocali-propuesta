@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costo de Operación · Oficina de Evaluación</title>
+<style>
+:root{
+  --blue:#0064B9; --deep:#073B80; --navy:#163B65; --interactive:#477BB6;
+  --canvas:#0A1628; --surface:#111F34; --surface-2:#152842; --band:#1B2E4B;
+  --border:#304760; --ink:#F4F7FB; --heading:#FFFFFF; --secondary:#B8C6D8; --muted:#8CA0B8;
+  --success:#4DD4C5; --amber:#F5B94C; --danger:#FF7A6B;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --pill:9999px;
+  --sans:'Instrument Sans','Aptos','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Code',ui-monospace,monospace;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --canvas:#F4F7FB; --surface:#FFFFFF; --surface-2:#EBF3FA; --band:#E3EEF8;
+  --border:#D9E2EE; --ink:#0A1628; --heading:#102C50; --secondary:#4B5B70; --muted:#6B7A90;
+  --success:#087653; --amber:#D97706; --danger:#E53E3E;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--blue),var(--deep))}
+.tnum{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  justify-content:space-between;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--border);
+}
+.marca h1{margin:0;font-size:18px;color:var(--heading)}
+.marca p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.tabs button,select{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--ink);
+  padding:8px 13px;border-radius:var(--pill);font:inherit;font-size:13px;cursor:pointer;text-decoration:none;
+}
+.tabs{display:flex;gap:6px}
+.tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+main{max-width:1360px;margin:0 auto;padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px}
+.kpi .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:700;color:var(--heading);margin-top:6px}
+.kpi .sub{font-size:12px;color:var(--secondary);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--heading)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 125px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar-track{height:10px;background:var(--band);border-radius:var(--pill);overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--success));border-radius:var(--pill)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+td.num,th.num{text-align:right}
+svg{width:100%;height:230px;display:block}
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+@media print{.topbar .acciones,.tabs{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="marca">
+    <h1>Costo de Operación · SITM-MIO</h1>
+    <p>Oficina de Evaluación · Corte Km: 2026-11-16 · Corte Usos: 2026-12-07</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="general">1. General Costo Km</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="demanda">2. Costo vs Demanda y Tarifas</button>
+  </nav>
+  <div class="acciones">
+    <label>Año <select id="selAnio"></select></label>
+    <button type="button" class="btn" id="btnTema">Tema</button>
+    <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+    <a class="btn" href="../../index.html">← Volver al catálogo</a>
+  </div>
+</header>
+
+<main>
+  <section id="vista-general">
+    <div class="kpis" id="kpis"></div>
+    <div class="card" style="margin-bottom:20px">
+      <h2>Evolución mensual: Costo Ejecutado vs Costo PSO</h2>
+      <svg id="svgMensual" viewBox="0 0 840 230" role="img" aria-label="Costo mensual ejecutado frente a PSO"></svg>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Costo Ejecutado por Concesionario</h2>
+        <div id="barsConc"></div>
+      </div>
+      <div class="card">
+        <h2>Costo Ejecutado por Tipología</h2>
+        <div id="barsTip"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Top 15 Líneas por Costo Ejecutado</h2>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>Línea</th><th>Concesionario</th><th class="num">Km Ejecutados</th><th class="num">Costo Ejecutado</th><th class="num">Costo PSO</th></tr></thead>
+          <tbody id="tbLineas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="vista-demanda" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>Costo Ejecutado por Día Tipo</h2>
+        <div id="barsDia"></div>
+      </div>
+      <div class="card">
+        <h2>IPK mensual (Pasajeros / Km Ejecutado)</h2>
+        <svg id="svgIpk" viewBox="0 0 560 230" role="img" aria-label="Evolución mensual de IPK"></svg>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Tarifas Vigentes (`dim_tarifas`)</h2>
+      <div style="overflow:auto;max-height:420px">
+        <table>
+          <thead><tr><th>Inicio</th><th>Fin</th><th>Concesionario</th><th>Tipología</th><th class="num">Valor ($/Km)</th></tr></thead>
+          <tbody id="tbTarifas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Fuente: DuckDB (`fact_km_ejecutados` × `dim_tarifas` + `fact_usos`)</span>
+    <span>Generado: 2026-12-18 19:47 UTC</span>
+  </footer>
+</main>
+
+<script>
+const DATOS = {"corte_km": "2026-11-16", "corte_usos": "2026-12-07", "anios": [2026], "anio_defecto": 2026, "resumen_anual": {"2026": {"costo_ejecutado": 352881099185.0, "costo_pso": 402109148958.0, "km_ejecutado": 31068183.23, "km_pso": 35568620.07, "usos_pago": 73853272, "usos_total": 79399322, "ipk": 2.556}}, "mensual": {"2026": [{"mes_num": 1, "mes": "Enero", "costo_ejecutado": 31947261254.0, "costo_pso": 35260858145.0, "km_ejecutado": 2858844.99, "usos_pago": 6194079, "usos_total": 6675878, "ipk": 2.335}, {"mes_num": 2, "mes": "Febrero", "costo_ejecutado": 30635839373.0, "costo_pso": 35532388624.0, "km_ejecutado": 2716310.72, "usos_pago": 7046388, "usos_total": 7544864, "ipk": 2.778}, {"mes_num": 3, "mes": "Marzo", "costo_ejecutado": 34023294545.0, "costo_pso": 39262173179.0, "km_ejecutado": 3036200.55, "usos_pago": 7394905, "usos_total": 7925840, "ipk": 2.61}, {"mes_num": 4, "mes": "Abril", "costo_ejecutado": 33592835696.0, "costo_pso": 38173611250.0, "km_ejecutado": 2995585.64, "usos_pago": 6872503, "usos_total": 7373551, "ipk": 2.461}, {"mes_num": 5, "mes": "Mayo", "costo_ejecutado": 32441147980.0, "costo_pso": 37218026468.0, "km_ejecutado": 2900582.01, "usos_pago": 6941299, "usos_total": 7586537, "ipk": 2.616}, {"mes_num": 6, "mes": "Junio", "costo_ejecutado": 32076845805.0, "costo_pso": 36271509799.0, "km_ejecutado": 2858697.77, "usos_pago": 6356534, "usos_total": 6835228, "ipk": 2.391}, {"mes_num": 7, "mes": "Julio", "costo_ejecutado": 34959676350.0, "costo_pso": 39078823399.0, "km_ejecutado": 3117945.41, "usos_pago": 6642292, "usos_total": 7149582, "ipk": 2.293}, {"mes_num": 8, "mes": "Agosto", "costo_ejecutado": 32958148698.0, "costo_pso": 38589523884.0, "km_ejecutado": 2957522.39, "usos_pago": 5179262, "usos_total": 5542194, "ipk": 1.874}, {"mes_num": 9, "mes": "Septiembre", "costo_ejecutado": 36343339904.0, "costo_pso": 41624332391.0, "km_ejecutado": 3055176.14, "usos_pago": 6447726, "usos_total": 6920320, "ipk": 2.265}, {"mes_num": 10, "mes": "Octubre", "costo_ejecutado": 37053263773.0, "costo_pso": 42014916527.0, "km_ejecutado": 3120636.27, "usos_pago": 6823714, "usos_total": 7322808, "ipk": 2.347}, {"mes_num": 11, "mes": "Noviembre", "costo_ejecutado": 16849445806.0, "costo_pso": 19082985292.0, "km_ejecutado": 1450681.33, "usos_pago": 6314087, "usos_total": 6767962, "ipk": 4.665}]}, "por_concesionario": {"2026": [{"nombre": "GIT MASIVO", "costo_ejecutado": 144721187570.0, "costo_pso": 168403692235.0, "km_ejecutado": 12137068.12}, {"nombre": "BLANCO Y NEGRO MASIVO", "costo_ejecutado": 116725112561.0, "costo_pso": 131444929026.0, "km_ejecutado": 10868437.79}, {"nombre": "ETM", "costo_ejecutado": 78244881880.0, "costo_pso": 86117931647.0, "km_ejecutado": 6409376.63}, {"nombre": "BYNCPC", "costo_ejecutado": 13189917174.0, "costo_pso": 16142596049.0, "km_ejecutado": 1653300.69}]}, "por_tipologia": {"2026": [{"nombre": "PAD", "costo_ejecutado": 191888822712.0, "costo_pso": 215178420669.0, "km_ejecutado": 18049281.17}, {"nombre": "ART", "costo_ejecutado": 109322322878.0, "costo_pso": 124042027706.0, "km_ejecutado": 6262626.43}, {"nombre": "COM", "costo_ejecutado": 45104249989.0, "costo_pso": 55697038752.0, "km_ejecutado": 5933292.27}, {"nombre": "DUA", "costo_ejecutado": 6565703605.0, "costo_pso": 7191661830.0, "km_ejecutado": 822983.36}]}, "por_dia_tipo": {"2026": [{"nombre": "Hab", "costo_ejecutado": 264930890617.0, "costo_pso": 304606337271.0, "km_ejecutado": 22704509.37}, {"nombre": "Sab", "costo_ejecutado": 47863690327.0, "costo_pso": 53154599056.0, "km_ejecutado": 4236999.17}, {"nombre": "Fes", "costo_ejecutado": 40086518241.0, "costo_pso": 44348212630.0, "km_ejecutado": 4126674.7}]}, "top_lineas": {"2026": [{"linea": "E21", "concesionario": "BLANCO Y NEGRO MASIVO", "costo_ejecutado": 14101128982.0, "costo_pso": 15628298978.0, "km_ejecutado": 913605.31}, {"linea": "E21", "concesionario": "GIT MASIVO", "costo_ejecutado": 13142938733.0, "costo_pso": 14764326169.0, "km_ejecutado": 787060.19}, {"linea": "T57", "concesionario": "GIT MASIVO", "costo_ejecutado": 12698722935.0, "costo_pso": 14650803401.0, "km_ejecutado": 756526.92}, {"linea": "T31", "concesionario": "GIT MASIVO", "costo_ejecutado": 11353021135.0, "costo_pso": 12831730649.0, "km_ejecutado": 687253.32}, {"linea": "T50", "concesionario": "ETM", "costo_ejecutado": 8612228703.0, "costo_pso": 9169623315.0, "km_ejecutado": 513854.94}, {"linea": "T31", "concesionario": "BLANCO Y NEGRO MASIVO", "costo_ejecutado": 8566229209.0, "costo_pso": 9445293668.0, "km_ejecutado": 578787.04}, {"linea": "E51", "concesionario": "GIT MASIVO", "costo_ejecutado": 7197467478.0, "costo_pso": 8191609763.0, "km_ejecutado": 400779.98}, {"linea": "T31", "concesionario": "ETM", "costo_ejecutado": 7013888793.0, "costo_pso": 7556570032.0, "km_ejecutado": 385695.39}, {"linea": "T12", "concesionario": "GIT MASIVO", "costo_ejecutado": 6969340047.0, "costo_pso": 7865780617.0, "km_ejecutado": 635047.39}, {"linea": "P14A", "concesionario": "GIT MASIVO", "costo_ejecutado": 6762924556.0, "costo_pso": 7565431154.0, "km_ejecutado": 616243.81}, {"linea": "P51C", "concesionario": "GIT MASIVO", "costo_ejecutado": 6377867419.0, "costo_pso": 7173798600.0, "km_ejecutado": 581157.06}, {"linea": "T47", "concesionario": "BLANCO Y NEGRO MASIVO", "costo_ejecutado": 5769357275.0, "costo_pso": 6513656608.0, "km_ejecutado": 363073.3}, {"linea": "A41A", "concesionario": "ETM", "costo_ejecutado": 5572388014.0, "costo_pso": 6017730002.0, "km_ejecutado": 508817.93}, {"linea": "T40", "concesionario": "BLANCO Y NEGRO MASIVO", "costo_ejecutado": 5410527002.0, "costo_pso": 6013797539.0, "km_ejecutado": 357726.48}, {"linea": "P21C", "concesionario": "GIT MASIVO", "costo_ejecutado": 5242226006.0, "costo_pso": 5970654982.0, "km_ejecutado": 477676.38}]}, "tarifas": [{"inicio": "2026-09-01", "fin": "2026-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "ART", "valor": 17958.65}, {"inicio": "2026-09-01", "fin": "2026-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "COM", "valor": 7732.03}, {"inicio": "2026-09-01", "fin": "2026-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "PAD", "valor": 10974.43}, {"inicio": "2026-01-01", "fin": "2026-08-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "ART", "valor": 15624.02}, {"inicio": "2026-01-01", "fin": "2026-08-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "COM", "valor": 6726.86}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2026-01-01", "fin": "2026-08-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "PAD", "valor": 9547.75}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "BYNCPC", "tipologia": "ART", "valor": null}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "BYNCPC", "tipologia": "COM", "valor": 7977.93}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "BYNCPC", "tipologia": "DUA", "valor": 7977.93}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "BYNCPC", "tipologia": "PAD", "valor": null}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "ETM", "tipologia": "ART", "valor": 18529.76}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "ETM", "tipologia": "COM", "valor": 7977.93}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "ETM", "tipologia": "DUA", "valor": null}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "ETM", "tipologia": "PAD", "valor": 11322.75}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "GIT MASIVO", "tipologia": "ART", "valor": 17958.65}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "GIT MASIVO", "tipologia": "COM", "valor": 7732.03}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "GIT MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2026-01-01", "fin": "2026-12-31", "concesionario": "GIT MASIVO", "tipologia": "PAD", "valor": 10974.43}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "ART", "valor": 14594.91}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "COM", "valor": 6283.79}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "PAD", "valor": 8918.87}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BYNCPC", "tipologia": "ART", "valor": null}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BYNCPC", "tipologia": "COM", "valor": 7452.44}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BYNCPC", "tipologia": "DUA", "valor": 7452.44}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "BYNCPC", "tipologia": "PAD", "valor": null}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "ETM", "tipologia": "ART", "valor": 17309.25}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "ETM", "tipologia": "COM", "valor": 7452.44}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "ETM", "tipologia": "DUA", "valor": null}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "ETM", "tipologia": "PAD", "valor": 10576.95}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "GIT MASIVO", "tipologia": "ART", "valor": 16775.76}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "GIT MASIVO", "tipologia": "COM", "valor": 7222.74}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "GIT MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2025-01-01", "fin": "2025-12-31", "concesionario": "GIT MASIVO", "tipologia": "PAD", "valor": 10251.57}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "ART", "valor": 15774.44}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "COM", "valor": 6791.63}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BLANCO Y NEGRO MASIVO", "tipologia": "PAD", "valor": 9639.67}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BYNCPC", "tipologia": "ART", "valor": null}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BYNCPC", "tipologia": "COM", "valor": 7007.62}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BYNCPC", "tipologia": "DUA", "valor": 7007.62}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "BYNCPC", "tipologia": "PAD", "valor": null}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "ETM", "tipologia": "ART", "valor": 16276.09}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "ETM", "tipologia": "COM", "valor": 7007.62}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "ETM", "tipologia": "DUA", "valor": null}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "ETM", "tipologia": "PAD", "valor": 9945.63}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "GIT MASIVO", "tipologia": "ART", "valor": 15774.44}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "GIT MASIVO", "tipologia": "COM", "valor": 6791.63}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "GIT MASIVO", "tipologia": "DUA", "valor": null}, {"inicio": "2024-01-01", "fin": "2024-12-31", "concesionario": "GIT MASIVO", "tipologia": "PAD", "valor": 9639.67}]};
+const fmtCOP = v => "$ " + Math.round(v || 0).toLocaleString("es-CO");
+const fmtMill = v => "$ " + ((v || 0) / 1e6).toLocaleString("es-CO", {maximumFractionDigits: 1}) + " M";
+const fmtNum = (v, d=0) => (v || 0).toLocaleString("es-CO", {minimumFractionDigits:d, maximumFractionDigits:d});
+
+const sel = document.getElementById("selAnio");
+(DATOS.anios || []).forEach(a => {
+  const op = document.createElement("option");
+  op.value = String(a); op.textContent = String(a);
+  if (a === DATOS.anio_defecto) op.selected = true;
+  sel.appendChild(op);
+});
+
+function renderBars(el, items){
+  const max = Math.max(...items.map(i => i.costo_ejecutado), 1);
+  el.innerHTML = items.map(i => `
+    <div class="bar-row">
+      <span>${i.nombre}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(i.costo_ejecutado*100/max).toFixed(1)}%"></div></div>
+      <span class="tnum" style="text-align:right">${fmtMill(i.costo_ejecutado)}</span>
+    </div>`).join("");
+}
+
+function renderMensual(rows){
+  const svg = document.getElementById("svgMensual");
+  if (!rows.length){ svg.innerHTML = ""; return; }
+  const W=840, H=230, pad=45, bw=Math.max(14, (W-2*pad)/rows.length - 12);
+  const maxV = Math.max(...rows.flatMap(r => [r.costo_ejecutado, r.costo_pso]), 1);
+  const x = i => pad + i*((W-2*pad)/rows.length) + 6;
+  const y = v => H - 30 - (v/maxV)*(H - 55);
+  let out = "";
+  rows.forEach((r,i) => {
+    const xi = x(i), ye = y(r.costo_ejecutado), yp = y(r.costo_pso);
+    out += `<rect x="${xi}" y="${ye}" width="${bw*0.55}" height="${H-30-ye}" rx="4" fill="#0064B9"/>`;
+    out += `<rect x="${xi+bw*0.58}" y="${yp}" width="${bw*0.38}" height="${H-30-yp}" rx="4" fill="#4DD4C5" opacity="0.8"/>`;
+    out += `<text x="${xi+bw*0.45}" y="${H-10}" text-anchor="middle" fill="currentColor" font-size="11">${r.mes.slice(0,3)}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+function renderIpk(rows){
+  const svg = document.getElementById("svgIpk");
+  if (!rows.length){ svg.innerHTML = ""; return; }
+  const W=560, H=230, pad=40, maxV = Math.max(...rows.map(r => r.ipk), 1);
+  const pts = rows.map((r,i) => [pad + i*((W-2*pad)/Math.max(rows.length-1,1)), H-30-(r.ipk/maxV)*(H-55)]);
+  const d = pts.map((p,i) => (i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#4DD4C5" stroke-width="2.5"/>` +
+    pts.map((p,i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0064B9"/><text x="${p[0]}" y="${H-10}" text-anchor="middle" fill="currentColor" font-size="10">${rows[i].mes.slice(0,3)}</text>`).join("");
+}
+
+function render(anio){
+  const r = (DATOS.resumen_anual || {})[anio] || {};
+  const pct = r.costo_pso > 0 ? (r.costo_ejecutado * 100 / r.costo_pso) : 0;
+  document.getElementById("kpis").innerHTML = [
+    ["Costo Km Ejecutado", fmtMill(r.costo_ejecutado), fmtCOP(r.costo_ejecutado)],
+    ["Costo Km PSO", fmtMill(r.costo_pso), `Cumplimiento: ${fmtNum(pct,1)} %`],
+    ["Km Ejecutados", fmtNum(r.km_ejecutado,0) + " km", `PSO: ${fmtNum(r.km_pso,0)} km`],
+    ["Demanda Total / IPK", fmtNum(r.usos_total,0), `IPK: ${fmtNum(r.ipk,2)} pas/km`],
+  ].map(([l,v,s]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val tnum">${v}</div><div class="sub">${s}</div></div>`).join("");
+
+  const mens = (DATOS.mensual || {})[anio] || [];
+  renderMensual(mens);
+  renderIpk(mens);
+  renderBars(document.getElementById("barsConc"), (DATOS.por_concesionario || {})[anio] || []);
+  renderBars(document.getElementById("barsTip"), (DATOS.por_tipologia || {})[anio] || []);
+  renderBars(document.getElementById("barsDia"), (DATOS.por_dia_tipo || {})[anio] || []);
+
+  document.getElementById("tbLineas").innerHTML = ((DATOS.top_lineas || {})[anio] || []).map(l => `
+    <tr><td><b>${l.linea}</b></td><td>${l.concesionario}</td>
+    <td class="num tnum">${fmtNum(l.km_ejecutado,0)}</td>
+    <td class="num tnum">${fmtCOP(l.costo_ejecutado)}</td>
+    <td class="num tnum">${fmtCOP(l.costo_pso)}</td></tr>`).join("");
+
+  document.getElementById("tbTarifas").innerHTML = (DATOS.tarifas || []).map(t => `
+    <tr><td class="tnum">${t.inicio}</td><td class="tnum">${t.fin}</td>
+    <td>${t.concesionario}</td><td>${t.tipologia}</td>
+    <td class="num tnum">${t.valor === null ? "—" : fmtCOP(t.valor)}</td></tr>`).join("");
+}
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected","false"));
+    btn.setAttribute("aria-selected","true");
+    document.getElementById("vista-general").hidden = btn.dataset.tab !== "general";
+    document.getElementById("vista-demanda").hidden = btn.dataset.tab !== "demanda";
+  });
+});
+document.getElementById("btnTema").addEventListener("click", () => {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+});
+sel.addEventListener("change", () => render(sel.value));
+render(String(DATOS.anio_defecto));
+</script>
+</body>
+</html>
