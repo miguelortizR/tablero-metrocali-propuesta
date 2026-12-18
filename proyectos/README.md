@@ -6,6 +6,10 @@ Cada tablero del catálogo vive en su propia carpeta independiente:
 proyectos/
 ├── indicadores-gerencia/
 │   └── index.html
+├── seguimiento-usos/
+│   └── index.html
+├── costo-operacion/
+│   └── index.html
 ├── tablero-general/       # cuando se integre a este repositorio
 ├── operaciones/           # cuando se integre a este repositorio
 └── demanda/               # cuando esté disponible
