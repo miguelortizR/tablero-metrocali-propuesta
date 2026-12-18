@@ -1,6 +1,6 @@
 # Proyecto: Seguimiento de usos (`seguimiento-usos`)
 
-Primera hoja del proyecto `Proyecto_Seguimiento_usos` (**Seguimiento diario**), implementada como tablero HTML autocontenido a partir de la base centralizada `data/base_datos.duckdb` en modo solo lectura.
+Proyecto `Proyecto_Seguimiento_usos` implementado como tablero HTML autocontenido a partir de la base centralizada `data/base_datos.duckdb` en modo solo lectura. Incluye dos páginas independientes: **Seguimiento diario** y **Comparar días y promedios**.
 
 ## Fuentes DuckDB
 
@@ -8,15 +8,34 @@ Primera hoja del proyecto `Proyecto_Seguimiento_usos` (**Seguimiento diario**), 
 - `dim_estacion`: corredor de servicio y zona por estación.
 - `dim_calendario`: tipo de día (`Hab`, `Sab`, `Fes`) y nombre del día.
 
-## Contenido de la hoja
+## Encabezado y diseño
 
-- Filtros por **corredor**, **zona**, **tipo de día** y **ruta / estación**.
-- **Usos últimos 21 días**: barras horizontales por día, coloreadas por tipo de día; el filtro de tipo de día reduce las fechas mostradas.
-- **Usos por hora**: curva del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior (horas 4–23). Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
-- **Comparar días y promedios**: permite agregar días específicos y promedios por periodo (desde/hasta, tipo de día y Top N) o usar accesos rápidos de últimos 7 días y semana anterior; incluye tabla comparativa con usos, hora pico y variación frente a la primera serie. El botón **Guardar** conserva la selección en `localStorage` de este navegador; no modifica ni publica cambios en GitHub. **Restablecer** vuelve a la selección por defecto y limpia lo guardado localmente.
-- KPIs de total, promedio diario, último día y día pico.
-- Descarga CSV de las gráficas y selector de tema claro/oscuro.
-- Los corredores `Aerosuspendido` y `Sin Identificar` y la zona `Prueba` se excluyen igual que en la app original.
+- Encabezado unificado: franja azul superior, logo `M`, título `Seguimiento de usos`, subtítulo `Demanda · generado <fecha>` y botones de icono **Volver al catálogo**, **Imprimir**, **Ayuda y mantenimiento** y **Tema**.
+- **Tema claro por defecto** con alternancia a oscuro; preferencia en `localStorage` (`seguimiento-usos-tema`).
+- Guía **¿Qué mide Seguimiento de usos?** en modal de dos columnas, disponible en la página diaria y en el comparador, con medidas, filtros, exclusiones, fuentes y contacto `maortiz@metrocali.gov.co`.
+- Página diaria a ancho completo (máximo 1840 px).
+
+## Página 1 — Seguimiento diario (`index.html`)
+
+- **Filtros:** corredor, zona, tipo de día y ruta/estación.
+- **KPIs:** usos últimos 21 días, promedio diario, último día y día pico.
+- **Usos últimos 21 días:** barras horizontales por día coloreadas por tipo de día; el filtro de tipo de día reduce las fechas mostradas.
+- **Usos por hora:** curva horaria (horas 4–23) del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior. Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
+- **CSV:** descarga de usos por día y por hora.
+- **Ayuda:** botón de engranaje con la guía de medidas y mantenimiento.
+
+## Página 2 — Comparar días y promedios (`comparador.html`)
+
+- **Filtros:** corredor, zona y ruta/estación (el tipo de día se elige dentro de cada promedio).
+- **Comparador:** permite agregar días específicos o promedios por periodo (desde/hasta, tipo de día y Top N), con accesos rápidos de **Últimos 7 días** y **Semana anterior**.
+- **Gráfica multiserie** y **tabla comparativa** con usos, hora pico, usos pico y variación frente a la primera serie (día actual por defecto).
+- **Guardar:** conserva la selección en `localStorage` (`seguimiento-usos-comparador-v1`) solo en este navegador; no modifica el HTML ni se publica en GitHub. **Restablecer** vuelve a la selección por defecto y limpia lo guardado localmente.
+- **Navegación:** pestañas `Seguimiento diario` / `Comparar días y promedios` en ambas páginas.
+
+## Exclusiones y reglas de datos
+
+- Se excluyen los corredores `Aerosuspendido` y `Sin Identificar` y la zona `Prueba`, igual que en la app original.
+- La fuente embebe las curvas horarias de los 21 días para que el filtro de tipo de día y el comparador funcionen con cualquier tipo de día.
 
 ## Generación
 
@@ -24,6 +43,11 @@ Primera hoja del proyecto `Proyecto_Seguimiento_usos` (**Seguimiento diario**), 
 uv run python proyectos/seguimiento-usos/tablero.py
 ```
 
-Genera `proyectos/seguimiento-usos/index.html`, listo para el Catálogo de Tableros. También se puede ejecutar con `make seguimiento-usos` y se copia al portal con `make portal`.
+Genera `proyectos/seguimiento-usos/index.html` y `proyectos/seguimiento-usos/comparador.html`, listos para el **Catálogo de Reportes**. También se puede ejecutar con `make seguimiento-usos`; `scripts/preparar_portal.py` (`make portal`) copia ambas páginas al portal.
+
+## Pruebas
+
+- `tests/test_seguimiento_usos.py`: cálculo de datos, exclusiones, generación de ambas páginas, contrato HTML autocontenido, guía de ayuda y navegación.
+- `tests/test_portal.py`: copia de `index.html` y `comparador.html` al portal.
 
 **Autor:** Ing. Miguel Angel Ortiz Roldan

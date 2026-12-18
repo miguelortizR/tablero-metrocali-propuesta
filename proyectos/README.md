@@ -8,16 +8,21 @@ proyectos/
 │   └── index.html
 ├── seguimiento-usos/
 │   ├── index.html
-│   └── comparador.html
+│   ├── comparador.html
+│   └── README.md
 └── costo-operacion/
     ├── index.html
     └── datos/
+        └── costo_ruta_hora_<año>.csv.gz
 ```
 
-Convenciones:
+## Convenciones
 
-- Cada proyecto usa `proyectos/<slug>/index.html` como entrada.
+- Cada proyecto usa `proyectos/<slug>/index.html` como entrada; si tiene páginas adicionales (por ejemplo `comparador.html`) viven en la misma carpeta y se navegan entre sí.
 - El catálogo raíz (`../index.html`) es el único punto central de acceso y organiza los tableros en **Presidencia**, **Demanda** y **Operaciones**.
-- Cada tablero incluye un botón para volver al catálogo.
+- Todos los tableros activos inician en **tema claro**, comparten el encabezado con franja azul, logo `M` y botones de icono (**Volver al catálogo**, **Imprimir**, **Ayuda y mantenimiento**, **Tema**), e incluyen guía de ayuda y mantenimiento con contacto `maortiz@metrocali.gov.co`.
 - Las fechas de **última actualización** se gestionan de forma independiente por tarjeta.
+- El **Tablero de Operaciones** es un tablero externo: su tarjeta se muestra **En construcción** con martillo y borde punteado, conserva el enlace a https://miguelortizr.github.io/salidas-operacion-sitm-mio/ y no tiene carpeta en este repositorio.
 - Los tableros que aún viven en otros repositorios se enlazan por URL hasta que se migren; no se copian carpetas de proyectos externos en este repositorio.
+
+La estructura obligatoria para nuevos tableros está documentada en `docs/PORTAL_TABLEROS.md` del repositorio fuente.

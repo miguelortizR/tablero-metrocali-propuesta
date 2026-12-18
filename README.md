@@ -1,23 +1,40 @@
 # Catálogo de Reportes — Oficina de Evaluación
 
-Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., organizado por áreas.
+Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A. Agrupa los tableros por área (**Presidencia**, **Demanda** y **Operaciones**) y cada proyecto vive en su propia carpeta bajo `proyectos/`.
+
+## URLs publicadas
+
+- **Catálogo de Reportes:** https://miguelortizr.github.io/tablero-metrocali-propuesta/
+- **Indicadores Presidencia:** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/indicadores-presidencia/
+- **Seguimiento de usos (diario):** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/seguimiento-usos/
+- **Seguimiento de usos (comparar días):** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/seguimiento-usos/comparador.html
+- **Costo de Operación:** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/costo-operacion/
 
 ## Estructura multiproyecto
 
 ```text
-index.html                                    # catálogo de reportes por áreas
+index.html                                    # Catálogo de Reportes por áreas
 proyectos/
   indicadores-presidencia/index.html          # Presidencia · Indicadores Presidencia
-  seguimiento-usos/index.html                 # Demanda · Seguimiento diario
-  seguimiento-usos/comparador.html            # Demanda · Comparar días y promedios
-  costo-operacion/index.html                  # Operaciones · Costo de Operación
+  seguimiento-usos/
+    index.html                                # Demanda · Seguimiento diario
+    comparador.html                           # Demanda · Comparar días y promedios
+    README.md
+  costo-operacion/
+    index.html                                # Operaciones · Costo de Operación
+    datos/costo_ruta_hora_<año>.csv.gz        # Detalle diario para exportación CSV
   README.md                                   # convenciones de carpetas
 ```
 
-El catálogo agrupa los reportes en **Presidencia**, **Demanda** y **Operaciones**. Cada proyecto vive en su propia carpeta bajo `proyectos/<slug>/index.html`. El catálogo centraliza los accesos, cada tablero incluye un botón para volver al catálogo y cada tarjeta muestra su propia fecha de última actualización. Todos los tableros inician en tema claro y permiten cambiar a oscuro conservando la preferencia en el navegador.
+## Convenciones del portal
+
+- **Tema claro por defecto** en el catálogo y en todos los tableros; el usuario puede cambiar a oscuro y la preferencia se guarda en el navegador (`localStorage`).
+- **Encabezado común** en los tableros activos: franja azul superior, logo `M`, título y subtítulo propios, y botones de icono para **Volver al catálogo**, **Imprimir**, **Ayuda y mantenimiento** y **Tema**.
+- Cada tablero incluye una **guía de ayuda y mantenimiento** en modal de dos columnas con medidas, fórmulas y contacto `maortiz@metrocali.gov.co`.
+- La tarjeta **Tablero de Operaciones** aparece como **En construcción** (martillo y borde punteado) y conserva el enlace externo a https://miguelortizr.github.io/salidas-operacion-sitm-mio/.
+- Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos, sin CDN ni recursos externos.
+- La documentación completa de estructura, generación y publicación está en el repositorio fuente (`docs/PORTAL_TABLEROS.md`).
 
 ## Publicación
 
 GitHub Pages: https://miguelortizr.github.io/tablero-metrocali-propuesta/
-
-Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos.
