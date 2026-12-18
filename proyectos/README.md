@@ -7,7 +7,8 @@ proyectos/
 ├── indicadores-presidencia/
 │   └── index.html
 ├── seguimiento-usos/
-│   └── index.html
+│   ├── index.html
+│   └── comparador.html
 └── costo-operacion/
     ├── index.html
     └── datos/

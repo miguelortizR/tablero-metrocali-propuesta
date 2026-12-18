@@ -8,7 +8,8 @@ Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluaci�
 index.html                                    # catálogo de reportes por áreas
 proyectos/
   indicadores-presidencia/index.html          # Presidencia · Indicadores Presidencia
-  seguimiento-usos/index.html                 # Demanda · Seguimiento de usos
+  seguimiento-usos/index.html                 # Demanda · Seguimiento diario
+  seguimiento-usos/comparador.html            # Demanda · Comparar días y promedios
   costo-operacion/index.html                  # Operaciones · Costo de Operación
   README.md                                   # convenciones de carpetas
 ```
