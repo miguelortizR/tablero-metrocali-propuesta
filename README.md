@@ -1,20 +1,19 @@
 # Catálogo de Tableros — Oficina de Evaluación
 
-Catálogo y presentación institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., separado del tablero de Gerencia.
+Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A., organizado por áreas.
 
 ## Estructura multiproyecto
 
 ```text
-index.html                                  # catálogo de tableros
+index.html                                    # catálogo de tableros por áreas
 proyectos/
-  indicadores-gerencia/index.html           # Indicadores Gerencia
-  seguimiento-usos/index.html               # Seguimiento de usos (Seguimiento diario)
-  costo-operacion/index.html                # Costo de Operación
-  README.md                                 # convenciones de carpetas
-tablero-gerencia.html                       # redirección a la ruta anterior
+  indicadores-presidencia/index.html          # Presidencia · Indicadores Presidencia
+  seguimiento-usos/index.html                 # Demanda · Seguimiento de usos
+  costo-operacion/index.html                  # Operaciones · Costo de Operación
+  README.md                                   # convenciones de carpetas
 ```
 
-Cada proyecto vive en su propia carpeta bajo `proyectos/<slug>/index.html`. El catálogo centraliza los accesos, cada tablero incluye un botón para volver al catálogo y cada tarjeta muestra su propia fecha de última actualización.
+El catálogo agrupa los tableros en **Presidencia**, **Demanda** y **Operaciones**. Cada proyecto vive en su propia carpeta bajo `proyectos/<slug>/index.html`. El catálogo centraliza los accesos, cada tablero incluye un botón para volver al catálogo y cada tarjeta muestra su propia fecha de última actualización.
 
 ## Publicación
 
