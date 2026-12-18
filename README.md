@@ -5,12 +5,12 @@ Portada y presentación institucional de la **Dirección de Operaciones / Oficin
 ## Contenido
 
 - `index.html`: portada/presentación de **Informes Generales — Oficina de Evaluación** con logo MIO, última actualización, cambio de tema claro/oscuro y accesos a los tableros.
-- `tablero-gerencia.html`: **Tablero Indicadores Gerencia — Metrocali** (batería de metas, demanda y usos, NSU, ingresos e ICLD, km e IC, puntualidad e IP).
+- `tablero-gerencia.html`: **Indicadores Gerencia** (batería de metas, demanda y usos, NSU, ingresos e ICLD, km e IC, puntualidad e IP).
 - `README.md`: descripción del portal.
 
 ## Tableros enlazados
 
-- Tablero Indicadores Gerencia — Metrocali.
+- Indicadores Gerencia.
 - Tablero General Metro Cali — El Pulso de la Ciudad.
 - Tablero de Operaciones — Salidas de Operación SITM-MIO.
 - Tablero de demanda — En construcción.
