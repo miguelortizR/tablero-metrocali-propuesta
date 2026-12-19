@@ -29,14 +29,14 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  min-height:100vh;border-top:6px solid var(--brand);
-  background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;
+  height:100vh;overflow:hidden;border-top:6px solid var(--brand);
+  background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.4;
   display:flex;flex-direction:column;
 }
 .topbar{
-  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
-  justify-content:space-between;padding:10px 24px;background:var(--surface);
-  border-bottom:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.08);
+  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  justify-content:space-between;padding:7px 20px;background:var(--surface);
+  border-bottom:1px solid var(--border);box-shadow:0 4px 14px rgba(0,0,0,.07);flex:0 0 auto;
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:230px}
 .logo{
@@ -60,10 +60,10 @@ body{
 .btn-primario{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn-primario:hover{background:var(--deep);border-color:var(--deep);color:#fff}
 
-.page{flex:1 1 auto;width:100%;margin:0 auto;padding:8px 12px 10px;display:flex;flex-direction:column}
+.page{flex:1 1 auto;width:100%;margin:0 auto;padding:6px 10px 8px;display:flex;flex-direction:column;min-height:0}
 .frame-card{
-  flex:1 1 auto;height:calc(100vh - 84px);min-height:600px;background:var(--surface);border:1px solid var(--border);
-  border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;
+  flex:1 1 auto;height:100%;min-height:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;
 }
 .frame-card iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
@@ -103,7 +103,7 @@ footer.pie{
     <div class="logo" aria-hidden="true">M</div>
     <div>
       <h1>Indicadores Operadores (Prueba)</h1>
-      <p>Operaciones · Power BI Service · generado 2026-12-19 13:36 UTC</p>
+      <p>Operaciones · Power BI Service · generado 2026-12-19 13:43 UTC</p>
     </div>
   </div>
   <div class="top-actions">
@@ -133,11 +133,6 @@ footer.pie{
     <iframe title="Indicadores_Concesionarios" src="https://app.powerbi.com/reportEmbed?reportId=69d7d9a1-4709-4429-ada6-c347c43854ca&autoAuth=true&ctid=ce948e75-669e-4e4b-ae6c-48ad5ed2cae8&filterPaneEnabled=false" allowFullScreen="true"></iframe>
   </div>
 </main>
-
-<footer class="pie">
-  <span>Fuente: Power BI Service · Metro Cali S.A. (<code>reportEmbed</code> institucional).</span>
-  <span>Dirección de Operaciones · Oficina de Evaluación — Metro Cali S.A.</span>
-</footer>
 
 <div class="modal-backdrop" id="modalAyuda" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="titAyuda">
   <div class="modal-panel">
