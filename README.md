@@ -1,4 +1,4 @@
-# Catálogo de Reportes — Oficina de Evaluación
+# Catálogo de Reportes - Oficina de Evaluación
 
 Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluación** de Metro Cali S.A. Agrupa los tableros por área (**Presidencia**, **Demanda** y **Operaciones**) y cada proyecto vive en su propia carpeta bajo `proyectos/`.
 
@@ -8,7 +8,9 @@ Catálogo institucional de la **Dirección de Operaciones / Oficina de Evaluaci�
 - **Indicadores Presidencia:** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/indicadores-presidencia/
 - **Seguimiento de usos (diario):** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/seguimiento-usos/
 - **Seguimiento de usos (comparar días):** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/seguimiento-usos/comparador.html
+- **Predicción de Demanda:** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/prediccion-demanda/
 - **Costo de Operación:** https://miguelortizr.github.io/tablero-metrocali-propuesta/proyectos/costo-operacion/
+- **Tablero de Operaciones (externo, Presidencia):** https://miguelortizr.github.io/salidas-operacion-sitm-mio/
 
 ## Estructura multiproyecto
 
@@ -20,6 +22,8 @@ proyectos/
     index.html                                # Demanda · Seguimiento diario
     comparador.html                           # Demanda · Comparar días y promedios
     README.md
+  prediccion-demanda/
+    index.html                                # Demanda · Predicción de Demanda (Sistema y Rutas)
   costo-operacion/
     index.html                                # Operaciones · Costo de Operación
     README.md
@@ -35,7 +39,8 @@ proyectos/
 - **Costo de Operación** y **Seguimiento de usos** usan una barra lateral con tarjetas **Vistas** y **Filtros**, siguiendo el patrón del Tablero de Operaciones con el diseño claro/oscuro del portal.
 - En **Seguimiento diario**, **Usos por hora** se muestra completa en la primera pantalla y **Usos últimos 21 días** está debajo como acordeón desplegable. En **Comparar días y promedios**, la configuración y las series activas están dentro de la tarjeta **Filtros**; los filtros permanecen siempre visibles y solo la configuración es acordeón.
 - En **Indicadores Presidencia**, al usar **Profundizar**, el botón de retorno, la flecha del encabezado y el botón Atrás del navegador regresan a la vista principal de Presidencia (Batería y Metas); el catálogo solo se abre desde la vista principal.
-- La tarjeta **Tablero de Operaciones** aparece como **En construcción** (martillo y borde punteado) y conserva el enlace externo a https://miguelortizr.github.io/salidas-operacion-sitm-mio/.
+- **Predicción de Demanda** se ubica en el área **Demanda** con vistas de **Sistema** y **Rutas** (solo inferencia) y su guía de ayuda y mantenimiento.
+- La tarjeta **Tablero de Operaciones** externa (Salidas de Operación) se ubica en el área **Presidencia** como tablero activo con enlace a https://miguelortizr.github.io/salidas-operacion-sitm-mio/. En **Operaciones** quedan las tarjetas **En construcción** (borde punteado y **Próximamente**) **Tablero de Operaciones** (martillo) y **Velocidades** (velocímetro), además de **Costo de Operación**.
 - Todo es HTML estático autocontenido: fuentes, logo, estilos y datos viajan dentro de los archivos, sin CDN ni recursos externos.
 - Los enlaces internos llevan `?v=<marca>` para evitar que el navegador muestre una versión anterior en caché.
 - La documentación completa de estructura, generación y publicación está en el repositorio fuente (`docs/PORTAL_TABLEROS.md`).
