@@ -30,7 +30,7 @@ Proyecto `Proyecto_Seguimiento_usos` implementado como tablero HTML autocontenid
 - **Comparador:** permite agregar días específicos o promedios por periodo (desde/hasta, tipo de día y Top N), con accesos rápidos de **Últimos 7 días** y **Semana anterior**.
 - **Gráfica multiserie** y **tabla comparativa** con usos, hora pico, usos pico y variación frente a la primera serie (día actual por defecto).
 - **Guardar:** conserva la selección en `localStorage` (`seguimiento-usos-comparador-v1`) solo en este navegador; no modifica el HTML ni se publica en GitHub. **Restablecer** vuelve a la selección por defecto y limpia lo guardado localmente.
-- **Navegación:** pestañas `Seguimiento diario` / `Comparar días y promedios` en ambas páginas.
+- **Panel lateral de Vistas:** barra lateral con las tarjetas **Vistas** (`Seguimiento diario` / `Comparar días y promedios`) y **Filtros** en ambas páginas; la vista activa se resalta en azul, conservando el diseño del portal.
 
 ## Exclusiones y reglas de datos
 
