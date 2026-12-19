@@ -19,15 +19,16 @@ Proyecto `Proyecto_Seguimiento_usos` implementado como tablero HTML autocontenid
 
 - **Filtros:** corredor, zona, tipo de día y ruta/estación.
 - **KPIs:** usos últimos 21 días, promedio diario, último día y día pico.
-- **Usos últimos 21 días:** barras horizontales por día coloreadas por tipo de día; el filtro de tipo de día reduce las fechas mostradas.
-- **Usos por hora:** curva horaria (horas 4–23) del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior. Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
+- **Usos por hora:** gráfica principal de la hoja (más ancha y alta); curva horaria (horas 4–23) del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior. Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
+- **Usos últimos 21 días:** gráfica compacta de barras verticales por día coloreadas por tipo de día, con etiquetas de fecha y tooltip; el filtro de tipo de día reduce las fechas mostradas.
+- **Filtros en acordeón:** la tarjeta lateral de filtros se puede colapsar y muestra un resumen de filtros activos; en **Seguimiento diario** inicia abierta y en **Comparar días y promedios** inicia cerrada.
 - **CSV:** descarga de usos por día y por hora.
 - **Ayuda:** botón de engranaje con la guía de medidas y mantenimiento.
 
 ## Página 2 — Comparar días y promedios (`comparador.html`)
 
 - **Filtros:** corredor, zona y ruta/estación (el tipo de día se elige dentro de cada promedio).
-- **Comparador:** permite agregar días específicos o promedios por periodo (desde/hasta, tipo de día y Top N), con accesos rápidos de **Últimos 7 días** y **Semana anterior**.
+- **Comparador:** los controles de **Día específico**, **Promedio por periodo** y accesos rápidos de **Últimos 7 días** y **Semana anterior** están en el acordeón **Agregar días y promedios** (cerrado por defecto); las series activas, la gráfica y la tabla se muestran de inmediato.
 - **Gráfica multiserie** y **tabla comparativa** con usos, hora pico, usos pico y variación frente a la primera serie (día actual por defecto).
 - **Guardar:** conserva la selección en `localStorage` (`seguimiento-usos-comparador-v1`) solo en este navegador; no modifica el HTML ni se publica en GitHub. **Restablecer** vuelve a la selección por defecto y limpia lo guardado localmente.
 - **Panel lateral de Vistas:** barra lateral con las tarjetas **Vistas** (`Seguimiento diario` / `Comparar días y promedios`) y **Filtros** en ambas páginas; la vista activa se resalta en azul, conservando el diseño del portal.
