@@ -60,18 +60,12 @@ body{
 .btn-primario{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn-primario:hover{background:var(--deep);border-color:var(--deep);color:#fff}
 
-.page{flex:1 1 auto;width:min(1680px,100%);margin:0 auto;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px}
-.aviso{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:9px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);
-  font-size:12.5px;color:var(--secondary);box-shadow:var(--card-shadow);
-}
-.aviso b{color:var(--heading)}
+.page{flex:1 1 auto;width:100%;margin:0 auto;padding:8px 12px 10px;display:flex;flex-direction:column}
 .frame-card{
-  flex:1 1 auto;min-height:680px;background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;
+  flex:1 1 auto;height:calc(100vh - 84px);min-height:600px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;
 }
-.frame-card iframe{width:100%;height:100%;min-height:680px;border:0;display:block;background:#fff}
+.frame-card iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
 .modal-backdrop{
   position:fixed;inset:0;z-index:60;background:rgba(10,22,40,.58);backdrop-filter:blur(2px);
@@ -109,7 +103,7 @@ footer.pie{
     <div class="logo" aria-hidden="true">M</div>
     <div>
       <h1>Indicadores Operadores (Prueba)</h1>
-      <p>Operaciones · Power BI Service · generado 2026-12-19 13:32 UTC</p>
+      <p>Operaciones · Power BI Service · generado 2026-12-19 13:36 UTC</p>
     </div>
   </div>
   <div class="top-actions">
@@ -135,9 +129,6 @@ footer.pie{
 </header>
 
 <main class="page">
-  <div class="aviso">
-    <span><b>Prueba de integración Power BI:</b> requiere sesión activa de Microsoft 365 (<code>@metrocali.gov.co</code>). Si el navegador bloquea el inicio de sesión dentro del marco, usa <b>Abrir en Power BI ↗</b>.</span>
-  </div>
   <div class="frame-card">
     <iframe title="Indicadores_Concesionarios" src="https://app.powerbi.com/reportEmbed?reportId=69d7d9a1-4709-4429-ada6-c347c43854ca&autoAuth=true&ctid=ce948e75-669e-4e4b-ae6c-48ad5ed2cae8" allowFullScreen="true"></iframe>
   </div>
@@ -145,7 +136,7 @@ footer.pie{
 
 <footer class="pie">
   <span>Fuente: Power BI Service · Metro Cali S.A. (<code>reportEmbed</code> institucional).</span>
-  <span>Dirección de Operaciones · Oficina de Evaluación · Contacto: <a href="mailto:maortiz@metrocali.gov.co">maortiz@metrocali.gov.co</a></span>
+  <span>Dirección de Operaciones · Oficina de Evaluación — Metro Cali S.A.</span>
 </footer>
 
 <div class="modal-backdrop" id="modalAyuda" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="titAyuda">
