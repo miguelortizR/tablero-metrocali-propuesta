@@ -19,9 +19,10 @@ Proyecto `Proyecto_Seguimiento_usos` implementado como tablero HTML autocontenid
 
 - **Filtros:** corredor, zona, tipo de día y ruta/estación.
 - **KPIs:** usos últimos 21 días, promedio diario, último día y día pico.
-- **Usos por hora:** gráfica principal de la hoja a todo el ancho; curva horaria (horas 4–23) del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior. Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
-- **Usos últimos 21 días:** debajo de la curva, gráfica compacta de barras verticales por día coloreadas por tipo de día, con etiquetas de fecha y tooltip; el filtro de tipo de día reduce las fechas mostradas.
-- **Filtros laterales:** la tarjeta de filtros permanece siempre visible en ambas páginas; solo la configuración de días/promedios del comparador usa acordeón. Los párrafos introductorios bajo el título se retiraron para ganar espacio y mostrar antes las gráficas.
+- **Usos por hora:** gráfica principal de la hoja a todo el ancho, ajustada para verse completa en la primera pantalla; curva horaria (horas 4–23) del último día con datos frente al promedio de los 2 días de mayor demanda del mismo tipo de día de la semana anterior. Con filtro de tipo de día usa el último día disponible de ese tipo frente a los 2 días más altos del mismo tipo en los últimos 21 días.
+- **Usos últimos 21 días:** debajo de la curva como acordeón cerrado (**Ver gráfica**); al abrirlo muestra barras verticales compactas por día coloreadas por tipo de día, con fechas y tooltip. El filtro de tipo de día reduce las fechas mostradas.
+- **Filtros laterales:** la tarjeta de filtros permanece siempre visible en ambas páginas; en el comparador contiene además el acordeón **Agregar días y promedios** (cerrado por defecto) y las series activas. Los párrafos introductorios bajo el título se retiraron para ganar espacio y mostrar antes las gráficas.
+- **Enlaces de vistas versionados:** `index.html` y `comparador.html` se enlazan con `?v=<marca>` para evitar que el navegador muestre una versión anterior en caché.
 - **CSV:** descarga de usos por día y por hora.
 - **Ayuda:** botón de engranaje con la guía de medidas y mantenimiento.
 
