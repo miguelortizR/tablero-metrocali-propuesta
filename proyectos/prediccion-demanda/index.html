@@ -273,7 +273,7 @@ tbody tr:hover{background:var(--surface-2)}
     <span class="logo" aria-hidden="true">M</span>
     <div>
       <h1>Predicción de Demanda</h1>
-      <p>Demanda · generado 2026-12-21 20:38 UTC</p>
+      <p>Demanda · generado 2026-12-22 17:32 UTC</p>
     </div>
   </div>
   <div class="acciones">
@@ -452,7 +452,7 @@ tbody tr:hover{background:var(--surface-2)}
 
   <footer class="foot">
     <span>Fuente: DuckDB · <code>fact_usos</code> + <code>dim_calendario</code> · Modelos preentrenados <code>sistema.joblib</code> y <code>rutas.joblib</code></span>
-    <span>Dirección de Operaciones · Oficina de Evaluación — Metro Cali S.A. · Generado: 2026-12-21 20:38 UTC</span>
+    <span>Dirección de Operaciones · Oficina de Evaluación — Metro Cali S.A. · Generado: 2026-12-22 17:32 UTC</span>
   </footer>
 </main>
 
@@ -534,8 +534,13 @@ let vistaActiva = "sistema";
 const tipEl = document.getElementById("tip");
 function showTip(ev, html){
   tipEl.innerHTML = html; tipEl.style.display = "block";
-  tipEl.style.left = Math.min(ev.clientX + 14, window.innerWidth - 220) + "px";
-  tipEl.style.top = Math.max(ev.clientY - 24, 12) + "px";
+  const w = tipEl.offsetWidth || 190, h = tipEl.offsetHeight || 60;
+  let left = ev.clientX + 14;
+  if (left + w > window.innerWidth - 8) left = ev.clientX - w - 14;
+  let top = ev.clientY - h - 14;
+  if (top < 8) top = ev.clientY + 16;
+  tipEl.style.left = Math.max(8, left) + "px";
+  tipEl.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + "px";
 }
 function hideTip(){ tipEl.style.display = "none"; }
 
